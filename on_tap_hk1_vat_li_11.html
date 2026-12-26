@@ -309,13 +309,42 @@
       </div>
 
       <div class="flex items-center gap-1 border-b border-slate-200 overflow-x-auto">
-        <button type="button" data-import-tab="text" class="import-tab-btn px-3 py-2 text-xs sm:text-sm font-semibold border-b-2 border-[#0f766e] text-[#0f766e] whitespace-nowrap">1. Nạp nhanh văn bản</button>
-        <button type="button" data-import-tab="json" class="import-tab-btn px-3 py-2 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap">2. Nạp từ JSON</button>
-        <button type="button" data-import-tab="library" class="import-tab-btn px-3 py-2 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap">3. Kho đề đã lưu</button>
+        <button type="button" data-import-tab="github" class="import-tab-btn px-3 py-2 text-xs sm:text-sm font-semibold border-b-2 border-[#0f766e] text-[#0f766e] whitespace-nowrap">1. Từ GitHub (Gửi link HS)</button>
+        <button type="button" data-import-tab="text" class="import-tab-btn px-3 py-2 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap">2. Nạp văn bản</button>
+        <button type="button" data-import-tab="json" class="import-tab-btn px-3 py-2 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap">3. Nạp JSON</button>
+        <button type="button" data-import-tab="library" class="import-tab-btn px-3 py-2 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap">4. Kho đã lưu</button>
       </div>
 
-      <!-- Tab 1: Quick Text Parser -->
-      <div id="importPanelText" class="flex-1 overflow-y-auto space-y-3 min-h-0">
+      <!-- Tab 1: GitHub Dynamic Exams & Student Link Generator -->
+      <div id="importPanelGithub" class="flex-1 overflow-y-auto space-y-3.5 min-h-0 text-xs">
+        <div class="p-3 rounded-xl bg-teal-50/80 border border-teal-200 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="font-bold text-[#0f766e] uppercase tracking-wide">Kho đề trên GitHub (thư mục <code>exams/</code>)</div>
+            <div class="flex flex-wrap gap-1.5">
+              <button id="refreshGithubExamsBtn" type="button" class="px-2.5 py-1 rounded-md bg-white border border-teal-300 text-teal-800 font-semibold hover:bg-teal-100">↻ Tải lại</button>
+              <a id="githubNewFileLink" href="#" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-md bg-[#0f766e] text-white font-semibold hover:bg-[#115e59]">+ Tạo / Upload đề lên GitHub ↗</a>
+              <button id="downloadTxtTemplateBtn" type="button" class="px-2.5 py-1 rounded-md bg-white border border-slate-300 text-slate-700 font-semibold hover:bg-slate-100">📄 Tải mẫu .txt</button>
+            </div>
+          </div>
+          <p class="text-slate-600 leading-relaxed">
+            Chỉ cần upload file đề <code>.txt</code> (copy từ Word) hoặc <code>.json</code> vào thư mục <b>exams/</b> trên GitHub, rồi bấm <b>Copy link gửi HS</b>. Mỗi đề sẽ tự tách riêng 1 sheet điểm trên Google Sheets và khóa 1 lần làm bài theo SĐT!
+          </p>
+          <div id="githubExamsList" class="space-y-2 max-h-48 overflow-y-auto pr-1"></div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="font-bold text-slate-800 uppercase tracking-wide">Hoặc dán link file đề trên GitHub bất kỳ (.json / .txt)</div>
+          <input id="githubUrlInput" type="url" placeholder="https://github.com/DuyThuongltqb/TSA/blob/main/exams/tsa_de_01.json" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-mono focus:outline-none focus:ring-2 focus:ring-[#0f766e]" />
+          <div class="flex flex-wrap gap-2">
+            <button id="loadFromGithubUrlBtn" type="button" class="px-3.5 py-1.5 rounded-lg brand-btn-primary font-bold">Tải &amp; Mở xem thử</button>
+            <button id="copyGithubStudentLinkBtn" type="button" class="px-3.5 py-1.5 rounded-lg border border-teal-300 bg-teal-50 text-teal-800 font-bold hover:bg-teal-100">📋 Copy link gửi học sinh</button>
+          </div>
+          <div id="githubUrlResultBox" class="hidden p-2.5 rounded-lg bg-white border border-teal-200 text-xs text-slate-700 break-all font-mono"></div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Quick Text Parser -->
+      <div id="importPanelText" class="hidden flex-1 overflow-y-auto space-y-3 min-h-0">
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
           <div class="sm:col-span-2">
             <label class="block text-xs font-medium text-slate-600 mb-1" for="textExamTitle">Tên đề thi</label>
@@ -655,14 +684,17 @@
     // =====================================================================
     const APP_CONFIG = Object.freeze({
       examId: "vatli11_hk1_2026",
+      githubOwner: "DuyThuongltqb",
+      githubRepo: "On-tap-HK1-Vat-li-11",
       driveWebhookUrl: "https://script.google.com/macros/s/AKfycby7Gc0_dTRemeC8E84nasSBACeKs5O5V5fxQhoak8NTzrnz2WO5QyyWVqrCPNDMHsIdVw/exec",
       maxWarnings: 0,      // 0 = rời tab là khóa & nộp bài ngay
       shuffleQuestions: false,
       adminPinHash: "e06e039e" // Mã PIN giáo viên mặc định: 1962 (đã băm ẩn)
     });
 
-    const STORAGE_KEY = "exam_state_" + APP_CONFIG.examId + "_v2";
-    const ATTEMPTS_KEY = "exam_attempts_" + APP_CONFIG.examId + "_v2";
+    let activeExamId = APP_CONFIG.examId;
+    const getStorageKey = () => "exam_state_" + activeExamId + "_v2";
+    const getAttemptsKey = () => "exam_attempts_" + activeExamId + "_v2";
     const LIBRARY_KEY = "exam_library_" + APP_CONFIG.examId + "_v2";
     const WEBHOOK_LOCAL_KEY = "exam_drive_webhook_override_v2";
 
@@ -1243,6 +1275,15 @@
       closeImportBtn: document.getElementById("closeImportBtn"),
       cancelImportBtn: document.getElementById("cancelImportBtn"),
       importExportHtmlBtn: document.getElementById("importExportHtmlBtn"),
+      importPanelGithub: document.getElementById("importPanelGithub"),
+      refreshGithubExamsBtn: document.getElementById("refreshGithubExamsBtn"),
+      githubNewFileLink: document.getElementById("githubNewFileLink"),
+      downloadTxtTemplateBtn: document.getElementById("downloadTxtTemplateBtn"),
+      githubExamsList: document.getElementById("githubExamsList"),
+      githubUrlInput: document.getElementById("githubUrlInput"),
+      loadFromGithubUrlBtn: document.getElementById("loadFromGithubUrlBtn"),
+      copyGithubStudentLinkBtn: document.getElementById("copyGithubStudentLinkBtn"),
+      githubUrlResultBox: document.getElementById("githubUrlResultBox"),
       importPanelText: document.getElementById("importPanelText"),
       importPanelJson: document.getElementById("importPanelJson"),
       importPanelLibrary: document.getElementById("importPanelLibrary"),
@@ -1327,17 +1368,17 @@
       }
     }
 
-    // Local Storage (Attempts locked by Phone Number)
+    // Local Storage (Attempts locked by Phone Number per activeExamId)
     function readAttempts() {
       try {
-        const raw = localStorage.getItem(ATTEMPTS_KEY);
+        const raw = localStorage.getItem(getAttemptsKey());
         const obj = raw ? JSON.parse(raw) : {};
         return obj && typeof obj === "object" ? obj : {};
       } catch (e) { return {}; }
     }
 
     function writeAttempts(obj) {
-      try { localStorage.setItem(ATTEMPTS_KEY, JSON.stringify(obj)); } catch (e) {}
+      try { localStorage.setItem(getAttemptsKey(), JSON.stringify(obj)); } catch (e) {}
     }
 
     function recordCompletedPhone(phone, info) {
@@ -1350,17 +1391,19 @@
 
     function saveState() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({ exam, state }));
+        const hasUrlExam = new URLSearchParams(location.search).has("de") || new URLSearchParams(location.search).has("gh");
+        localStorage.setItem(getStorageKey(), JSON.stringify(hasUrlExam ? { state } : { exam, state }));
         if (els.saveStatus) els.saveStatus.textContent = "• Đã lưu tạm";
       } catch (e) {}
     }
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(getStorageKey());
         if (!raw) return;
         const parsed = JSON.parse(raw);
-        if (parsed && parsed.exam && Array.isArray(parsed.exam.questions) && parsed.exam.questions.length > 0) {
+        const hasUrlExam = new URLSearchParams(location.search).has("de") || new URLSearchParams(location.search).has("gh");
+        if (!hasUrlExam && parsed && parsed.exam && Array.isArray(parsed.exam.questions) && parsed.exam.questions.length > 0) {
           exam = parsed.exam;
         }
         if (parsed && parsed.state) {
@@ -1412,7 +1455,7 @@
         };
 
         const sep = url.includes("?") ? "&" : "?";
-        script.src = `${url}${sep}action=check&examId=${encodeURIComponent(APP_CONFIG.examId)}&phone=${encodeURIComponent(normalizePhone(phone))}&callback=${cbName}`;
+        script.src = `${url}${sep}action=check&examId=${encodeURIComponent(activeExamId)}&phone=${encodeURIComponent(normalizePhone(phone))}&callback=${cbName}`;
         document.head.appendChild(script);
       });
     }
@@ -1547,7 +1590,7 @@
 
       return {
         action: isAdminUpdate ? "adminUpdate" : "submit",
-        examId: APP_CONFIG.examId,
+        examId: activeExamId,
         tenDe: exam.title,
         thoiDiemNop: state.submittedAt || new Date().toLocaleString("vi-VN"),
         hoTen: state.candidateName,
@@ -2703,7 +2746,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `diem_${APP_CONFIG.examId}_${normalizePhone(state.candidatePhone) || "thisinh"}.csv`;
+      a.download = `diem_${activeExamId}_${normalizePhone(state.candidatePhone) || "thisinh"}.csv`;
       document.body.appendChild(a); a.click(); a.remove();
       URL.revokeObjectURL(url);
       showToast("Đã xuất phiếu điểm CSV.");
@@ -2881,11 +2924,13 @@ Lời giải: Sóng ngang có phương dao động vuông góc phương truyền
           active ? "font-semibold border-[#0f766e] text-[#0f766e]" : "font-medium border-transparent text-slate-500 hover:text-slate-800"
         }`;
       });
+      els.importPanelGithub.classList.toggle("hidden", tab !== "github");
       els.importPanelText.classList.toggle("hidden", tab !== "text");
       els.importPanelJson.classList.toggle("hidden", tab !== "json");
       els.importPanelLibrary.classList.toggle("hidden", tab !== "library");
       els.importError.classList.add("hidden");
       if (tab === "library") renderLibraryList();
+      if (tab === "github") loadGithubExamsFolderList();
     }
 
     function readLibrary() {
@@ -2954,8 +2999,160 @@ Lời giải: Sóng ngang có phương dao động vuông góc phương truyền
       els.adminModal.classList.add("hidden");
       els.importError.classList.add("hidden");
       els.importTextarea.value = JSON.stringify(exam, null, 2);
-      setImportTab("text");
+      if (els.githubNewFileLink) {
+        els.githubNewFileLink.href = `https://github.com/${APP_CONFIG.githubOwner}/${APP_CONFIG.githubRepo}/upload/main/exams`;
+      }
+      setImportTab("github");
       els.importModal.classList.remove("hidden");
+    }
+
+    function toRawGithubUrl(inputUrl) {
+      let u = String(inputUrl || "").trim();
+      if (!u) return "";
+      // Convert https://github.com/owner/repo/blob/branch/path -> https://raw.githubusercontent.com/owner/repo/branch/path
+      const m = u.match(/^https?:\/\/github\.com\/([^/]+)\/([^/]+)\/blob\/(.+)$/i);
+      if (m) return `https://raw.githubusercontent.com/${m[1]}/${m[2]}/${m[3]}`;
+      return u;
+    }
+
+    function parseExamTextDocument(rawText, fallbackName) {
+      const lines = String(rawText || "").replace(/\r\n/g, "\n").split("\n");
+      let title = fallbackName || "Đề kiểm tra Vật lí";
+      let duration = 45;
+      for (const l of lines.slice(0, 12)) {
+        const mt = l.match(/^(?:Tiêu đề|Tên đề|Title)\s*[:\-]\s*(.+)$/i);
+        if (mt) title = mt[1].trim();
+        const md = l.match(/^(?:Thời gian|Duration)\s*[:\-]\s*(\d+)/i);
+        if (md) duration = Math.max(1, Number(md[1]) || 45);
+      }
+      const questions = parseQuickTextQuestions(rawText, "gh");
+      if (!questions.length) throw new Error("Không nhận diện được câu hỏi nào trong tệp văn bản (bắt đầu mỗi câu bằng 'Câu 1:').");
+      const obj = { title, durationMinutes: duration, sections: [], questions };
+      ensureSectionsForExam(obj);
+      return obj;
+    }
+
+    async function fetchExamFromUrl(url, fallbackName) {
+      const rawUrl = toRawGithubUrl(url);
+      const resp = await fetch(rawUrl, { cache: "no-store" });
+      if (!resp.ok) throw new Error(`Không tải được đề (HTTP ${resp.status}).`);
+      const text = await resp.text();
+      const trimmed = text.trim();
+      if (trimmed.startsWith("{") || rawUrl.toLowerCase().endsWith(".json")) {
+        const parsed = JSON.parse(text);
+        const err = validateExamJson(parsed);
+        if (err) throw new Error(err);
+        if (!parsed.title) parsed.title = fallbackName || "Đề Vật lí";
+        if (!parsed.durationMinutes) parsed.durationMinutes = 45;
+        ensureSectionsForExam(parsed);
+        return parsed;
+      }
+      return parseExamTextDocument(text, fallbackName);
+    }
+
+    function getBasePagesUrl() {
+      if (location.protocol === "http:" || location.protocol === "https:") {
+        return location.origin + location.pathname;
+      }
+      return `https://${APP_CONFIG.githubOwner.toLowerCase()}.github.io/${APP_CONFIG.githubRepo}/`;
+    }
+
+    function copyTextToClipboard(txt) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast("📋 Đã sao chép link gửi học sinh!")).catch(() => {
+          window.prompt("Sao chép link gửi học sinh:", txt);
+        });
+      } else {
+        window.prompt("Sao chép link gửi học sinh:", txt);
+      }
+    }
+
+    async function loadGithubExamsFolderList() {
+      if (!els.githubExamsList) return;
+      els.githubExamsList.innerHTML = `<div class="p-3 rounded-lg bg-white border border-teal-200 text-slate-500">⏳ Đang tải danh sách đề từ GitHub (${esc(APP_CONFIG.githubOwner)}/${esc(APP_CONFIG.githubRepo)}/exams)...</div>`;
+      try {
+        const apiUrl = `https://api.github.com/repos/${APP_CONFIG.githubOwner}/${APP_CONFIG.githubRepo}/contents/exams`;
+        const resp = await fetch(apiUrl, { cache: "no-store" });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const files = await resp.json();
+        const examFiles = Array.isArray(files)
+          ? files.filter((f) => f.type === "file" && /\.(json|txt|md)$/i.test(f.name) && f.name.toLowerCase() !== "manifest.json")
+          : [];
+        if (examFiles.length === 0) {
+          els.githubExamsList.innerHTML = `<div class="p-3 rounded-lg bg-white border border-slate-200 text-slate-500">Thư mục <code>exams/</code> chưa có file đề nào. Hãy bấm nút <b>+ Tạo / Upload đề lên GitHub</b> phía trên.</div>`;
+          return;
+        }
+        const base = getBasePagesUrl();
+        els.githubExamsList.innerHTML = examFiles.map((f) => {
+          const studentLink = `${base}?de=${encodeURIComponent(f.name)}`;
+          const kb = Math.max(1, Math.round((f.size || 0) / 1024));
+          return `
+            <div class="p-2.5 rounded-lg bg-white border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="font-bold text-slate-900 truncate">${esc(f.name)} <span class="text-[11px] font-normal text-slate-400">(${kb} KB)</span></div>
+                <div class="text-[11px] text-slate-500 font-mono truncate">${esc(studentLink)}</div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-gh-copy="${esc(studentLink)}" class="px-2.5 py-1.5 rounded-md bg-[#0f766e] text-white font-bold hover:bg-[#115e59]">📋 Copy link gửi HS</button>
+                <a href="${esc(studentLink)}" class="px-2.5 py-1.5 rounded-md bg-slate-100 border border-slate-300 text-slate-700 font-semibold hover:bg-slate-200">Mở đề</a>
+              </div>
+            </div>
+          `;
+        }).join("");
+      } catch (e) {
+        els.githubExamsList.innerHTML = `<div class="p-3 rounded-lg bg-white border border-amber-200 text-amber-800">Không tải được danh sách tự động (${esc(e.message)}). Bạn vẫn có thể dán trực tiếp link file GitHub vào ô bên dưới.</div>`;
+      }
+    }
+
+    if (els.refreshGithubExamsBtn) els.refreshGithubExamsBtn.addEventListener("click", loadGithubExamsFolderList);
+    if (els.githubExamsList) {
+      els.githubExamsList.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-gh-copy]");
+        if (btn) copyTextToClipboard(btn.dataset.ghCopy);
+      });
+    }
+    if (els.downloadTxtTemplateBtn) {
+      els.downloadTxtTemplateBtn.addEventListener("click", () => {
+        const tpl = `Tiêu đề: Đề kiểm tra 15 phút — Môn Vật lí\nThời gian: 15\n\n` + SAMPLE_IMPORT_TEXT;
+        const blob = new Blob([tpl], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = "de_02.txt";
+        document.body.appendChild(a); a.click(); a.remove();
+        URL.revokeObjectURL(url);
+        showToast("Đã tải mẫu de_02.txt — bạn chỉ cần sửa câu hỏi và upload lên thư mục exams/ trên GitHub.");
+      });
+    }
+    if (els.loadFromGithubUrlBtn) {
+      els.loadFromGithubUrlBtn.addEventListener("click", async () => {
+        const rawInput = (els.githubUrlInput.value || "").trim();
+        if (!rawInput) { els.importError.textContent = "Vui lòng dán link file .json hoặc .txt trên GitHub."; els.importError.classList.remove("hidden"); return; }
+        els.importError.classList.add("hidden");
+        els.loadFromGithubUrlBtn.disabled = true;
+        els.loadFromGithubUrlBtn.textContent = "⏳ Đang tải...";
+        try {
+          const fileName = rawInput.split("/").pop().replace(/\.(json|txt|md)$/i, "");
+          const loaded = await fetchExamFromUrl(rawInput, fileName);
+          applyNewTeacherExam(loaded, `✅ Đã nạp đề "${loaded.title}" (${loaded.questions.length} câu) từ GitHub!`);
+        } catch (err) {
+          els.importError.textContent = "Lỗi nạp từ GitHub: " + err.message;
+          els.importError.classList.remove("hidden");
+        } finally {
+          els.loadFromGithubUrlBtn.disabled = false;
+          els.loadFromGithubUrlBtn.textContent = "Tải & Mở xem thử";
+        }
+      });
+    }
+    if (els.copyGithubStudentLinkBtn) {
+      els.copyGithubStudentLinkBtn.addEventListener("click", () => {
+        const rawInput = (els.githubUrlInput.value || "").trim();
+        if (!rawInput) { els.importError.textContent = "Vui lòng dán link file trên GitHub trước."; els.importError.classList.remove("hidden"); return; }
+        const rawUrl = toRawGithubUrl(rawInput);
+        const link = `${getBasePagesUrl()}?gh=${encodeURIComponent(rawUrl)}`;
+        els.githubUrlResultBox.textContent = link;
+        els.githubUrlResultBox.classList.remove("hidden");
+        copyTextToClipboard(link);
+      });
     }
 
     function applyNewTeacherExam(newExamObj, toastMsg) {
@@ -3220,11 +3417,61 @@ Lời giải: Sóng ngang có phương dao động vuông góc phương truyền
       else if (e.key.toLowerCase() === "f") els.flagCurrentBtn.click();
     });
 
-    // Init
-    loadState();
-    applyUxPrefs();
-    renderAll();
-    startTimer();
+    // Dynamic Exam Loader (?de=de_02.txt or ?de=de_02 or ?gh=<github_url>)
+    async function bootApp() {
+      const params = new URLSearchParams(location.search);
+      const deParam = (params.get("de") || "").trim();
+      const ghParam = (params.get("gh") || "").trim();
+
+      if (deParam || ghParam) {
+        els.startExamBtn.disabled = true;
+        els.startExamBtn.textContent = "⏳ Đang tải đề thi từ GitHub...";
+        try {
+          let loadedExam = null;
+          if (deParam) {
+            const safeDe = deParam.replace(/[^a-zA-Z0-9._-]/g, "");
+            if (!safeDe) throw new Error("Mã đề không hợp lệ.");
+            const slug = safeDe.replace(/\.(json|txt|md)$/i, "");
+            activeExamId = (APP_CONFIG.examId.split("_")[0] + "_" + slug).slice(0, 38);
+            const hasExt = /\.(json|txt|md)$/i.test(safeDe);
+            if (hasExt) {
+              loadedExam = await fetchExamFromUrl(`./exams/${safeDe}`, slug);
+            } else {
+              try {
+                loadedExam = await fetchExamFromUrl(`./exams/${safeDe}.json`, slug);
+              } catch (e1) {
+                loadedExam = await fetchExamFromUrl(`./exams/${safeDe}.txt`, slug);
+              }
+            }
+          } else if (ghParam) {
+            const slug = (ghParam.split("/").pop() || "gh").replace(/\.(json|txt|md)$/i, "").replace(/[^a-zA-Z0-9_-]/g, "");
+            activeExamId = (APP_CONFIG.examId.split("_")[0] + "_" + (slug || "gh")).slice(0, 38);
+            loadedExam = await fetchExamFromUrl(ghParam, slug);
+          }
+
+          if (loadedExam) {
+            exam = loadedExam;
+            state = createInitialState(exam);
+            document.title = `${exam.title} (Duy Thuong - THPT Le Thuy)`;
+            els.startExamBtn.disabled = false;
+            els.startExamBtn.textContent = "Bắt đầu làm bài →";
+          }
+        } catch (err) {
+          els.startExamBtn.disabled = true;
+          els.startExamBtn.textContent = "Không tải được đề thi";
+          els.startAttemptError.textContent = `❌ Không tìm thấy hoặc không đọc được đề thi theo đường dẫn này (${err.message}). Vui lòng mở đúng link giáo viên đã gửi.`;
+          els.startAttemptError.classList.remove("hidden");
+          return;
+        }
+      }
+
+      loadState();
+      applyUxPrefs();
+      renderAll();
+      startTimer();
+    }
+
+    bootApp();
   </script>
 </body>
 </html>
