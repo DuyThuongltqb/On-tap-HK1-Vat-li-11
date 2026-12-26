@@ -1,0 +1,406 @@
+{
+  "title": "Đề ôn tập Cuối học kỳ 1 (2026–2027) — Môn Vật lí 11",
+  "durationMinutes": 60,
+  "sections": [
+    {
+      "id": "part1",
+      "name": "Phần I: Trắc nghiệm nhiều phương án lựa chọn (16 câu × 0,25đ = 4,0đ)",
+      "short": "Phần I"
+    },
+    {
+      "id": "part2",
+      "name": "Phần II: Câu trắc nghiệm đúng sai (2 câu × 1,0đ = 2,0đ)",
+      "short": "Phần II"
+    },
+    {
+      "id": "part3",
+      "name": "Phần III: Câu trắc nghiệm trả lời ngắn (4 câu × 0,25đ = 1,0đ)",
+      "short": "Phần III"
+    },
+    {
+      "id": "part4",
+      "name": "Phần IV: Tự luận (3 câu × 1,0đ = 3,0đ)",
+      "short": "Phần IV"
+    }
+  ],
+  "questions": [
+    {
+      "id": "p1_q1",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Một vật nhỏ dao động điều hoà theo phương trình \\(x = 6\\cos\\left(4\\pi t - \\dfrac{\\pi}{3}\\right)\\,\\text{(cm, s)}\\). Biên độ và tần số góc của dao động lần lượt là",
+      "options": [
+        "\\(6\\,\\text{cm};\\; 4\\pi\\,\\text{rad/s}.\\)",
+        "\\(6\\,\\text{cm};\\; 2\\pi\\,\\text{rad/s}.\\)",
+        "\\(12\\,\\text{cm};\\; 4\\pi\\,\\text{rad/s}.\\)",
+        "\\(6\\,\\text{cm};\\; \\dfrac{\\pi}{3}\\,\\text{rad/s}.\\)"
+      ],
+      "answer": 0,
+      "explain": "So sánh với phương trình tổng quát \\(x = A\\cos(\\omega t + \\varphi)\\), ta có biên độ \\(A = 6\\,\\text{cm}\\) và tần số góc \\(\\omega = 4\\pi\\,\\text{rad/s}\\)."
+    },
+    {
+      "id": "p1_q2",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Trong dao động điều hoà, gia tốc của vật luôn",
+      "options": [
+        "cùng pha với li độ.",
+        "ngược pha với li độ.",
+        "vuông pha với li độ.",
+        "cùng pha với vận tốc."
+      ],
+      "answer": 1,
+      "explain": "Trong dao động điều hoà, \\(a = -\\omega^2 x\\) nên gia tốc luôn ngược pha với li độ."
+    },
+    {
+      "id": "p1_q3",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Hiện tượng cộng hưởng cơ xảy ra khi",
+      "options": [
+        "tần số của ngoại lực cưỡng bức nhỏ hơn tần số riêng của hệ.",
+        "tần số của ngoại lực cưỡng bức lớn hơn tần số riêng của hệ.",
+        "tần số của ngoại lực cưỡng bức bằng tần số riêng của hệ.",
+        "lực cản của môi trường tác dụng lên hệ rất lớn."
+      ],
+      "answer": 2,
+      "explain": "Hiện tượng cộng hưởng cơ xảy ra khi tần số của ngoại lực cưỡng bức bằng tần số riêng của hệ (\\(f = f_0\\))."
+    },
+    {
+      "id": "p1_q4",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Trong dao động điều hoà (bỏ qua mọi lực cản), đại lượng nào sau đây không thay đổi theo thời gian?",
+      "options": [
+        "Li độ.",
+        "Vận tốc.",
+        "Động năng.",
+        "Cơ năng."
+      ],
+      "answer": 3,
+      "explain": "Khi bỏ qua mọi lực cản, cơ năng \\(W = \\dfrac{1}{2}m\\omega^2 A^2\\) của vật dao động điều hoà được bảo toàn (không đổi theo thời gian)."
+    },
+    {
+      "id": "p1_q5",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Một vật nhỏ dao động điều hoà có đồ thị li độ – thời gian \\(x - t\\) như hình vẽ bên. Biên độ và chu kì dao động của vật lần lượt là",
+      "diagramSvg": "<svg viewBox=\"0 0 340 210\" class=\"w-full max-w-[360px] h-auto mx-auto bg-white rounded-lg border border-slate-200 p-1\" role=\"img\" aria-label=\"Đồ thị x-t Câu 5\">\n  <defs>\n    <marker id=\"arr5\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#0f172a\"/>\n    </marker>\n  </defs>\n  <line x1=\"46\" y1=\"38.0\" x2=\"294.0\" y2=\"38.0\" stroke=\"#cbd5e1\" stroke-dasharray=\"4 3\" stroke-width=\"1\"/>\n  <line x1=\"46\" y1=\"178.0\" x2=\"294.0\" y2=\"178.0\" stroke=\"#cbd5e1\" stroke-dasharray=\"4 3\" stroke-width=\"1\"/>\n  <line x1=\"36\" y1=\"108\" x2=\"318\" y2=\"108\" stroke=\"#0f172a\" stroke-width=\"1.4\" marker-end=\"url(#arr5)\"/>\n  <line x1=\"46\" y1=\"196\" x2=\"46\" y2=\"20\" stroke=\"#0f172a\" stroke-width=\"1.4\" marker-end=\"url(#arr5)\"/>\n  <text x=\"322\" y=\"123\" font-size=\"11.5\" font-style=\"italic\" font-weight=\"600\" fill=\"#0f172a\">t (s)</text>\n  <text x=\"46\" y=\"13\" text-anchor=\"middle\" font-size=\"11.5\" font-style=\"italic\" font-weight=\"600\" fill=\"#0f172a\">x (cm)</text>\n  <text x=\"36\" y=\"122\" text-anchor=\"end\" font-size=\"11\" font-style=\"italic\" fill=\"#334155\">O</text>\n  <text x=\"38\" y=\"42.0\" text-anchor=\"end\" font-size=\"11\" font-weight=\"600\" fill=\"#0f172a\">5</text>\n  <text x=\"38\" y=\"182.0\" text-anchor=\"end\" font-size=\"11\" font-weight=\"600\" fill=\"#0f172a\">-5</text>\n  <line x1=\"86.0\" y1=\"105\" x2=\"86.0\" y2=\"111\" stroke=\"#334155\" stroke-width=\"1\"/><text x=\"86.0\" y=\"124\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"3.5\" stroke-linejoin=\"round\">0,1</text><line x1=\"126.0\" y1=\"105\" x2=\"126.0\" y2=\"111\" stroke=\"#334155\" stroke-width=\"1\"/><text x=\"126.0\" y=\"124\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"3.5\" stroke-linejoin=\"round\">0,2</text><line x1=\"166.0\" y1=\"105\" x2=\"166.0\" y2=\"111\" stroke=\"#334155\" stroke-width=\"1\"/><text x=\"166.0\" y=\"124\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"3.5\" stroke-linejoin=\"round\">0,3</text><line x1=\"206.0\" y1=\"105\" x2=\"206.0\" y2=\"111\" stroke=\"#334155\" stroke-width=\"1\"/><text x=\"206.0\" y=\"124\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"3.5\" stroke-linejoin=\"round\">0,4</text><line x1=\"246.0\" y1=\"105\" x2=\"246.0\" y2=\"111\" stroke=\"#334155\" stroke-width=\"1\"/><text x=\"246.0\" y=\"124\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"3.5\" stroke-linejoin=\"round\">0,5</text><line x1=\"286.0\" y1=\"105\" x2=\"286.0\" y2=\"111\" stroke=\"#334155\" stroke-width=\"1\"/><text x=\"286.0\" y=\"124\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"3.5\" stroke-linejoin=\"round\">0,6</text>\n  <path d=\"M46.00,38.00 L47.38,38.10 L48.76,38.41 L50.13,38.92 L51.51,39.63 L52.89,40.55 L54.27,41.66 L55.64,42.96 L57.02,44.46 L58.40,46.14 L59.78,48.00 L61.16,50.04 L62.53,52.24 L63.91,54.61 L65.29,57.14 L66.67,59.82 L68.04,62.63 L69.42,65.58 L70.80,68.65 L72.18,71.84 L73.56,75.14 L74.93,78.53 L76.31,82.00 L77.69,85.56 L79.07,89.18 L80.44,92.85 L81.82,96.57 L83.20,100.32 L84.58,104.09 L85.96,107.88 L87.33,111.66 L88.71,115.44 L90.09,119.19 L91.47,122.91 L92.84,126.59 L94.22,130.21 L95.60,133.77 L96.98,137.25 L98.36,140.65 L99.73,143.95 L101.11,147.14 L102.49,150.22 L103.87,153.18 L105.24,156.01 L106.62,158.69 L108.00,161.23 L109.38,163.61 L110.76,165.83 L112.13,167.88 L113.51,169.75 L114.89,171.44 L116.27,172.95 L117.64,174.27 L119.02,175.39 L120.40,176.31 L121.78,177.04 L123.16,177.56 L124.53,177.88 L125.91,178.00 L127.29,177.91 L128.67,177.62 L130.04,177.12 L131.42,176.42 L132.80,175.52 L134.18,174.42 L135.56,173.13 L136.93,171.65 L138.31,169.98 L139.69,168.13 L141.07,166.10 L142.44,163.90 L143.82,161.54 L145.20,159.03 L146.58,156.36 L147.96,153.55 L149.33,150.61 L150.71,147.55 L152.09,144.37 L153.47,141.08 L154.84,137.69 L156.22,134.22 L157.60,130.67 L158.98,127.06 L160.36,123.39 L161.73,119.67 L163.11,115.92 L164.49,112.15 L165.87,108.37 L167.24,104.58 L168.62,100.80 L170.00,97.05 L171.38,93.33 L172.76,89.65 L174.13,86.02 L175.51,82.46 L176.89,78.97 L178.27,75.57 L179.64,72.26 L181.02,69.06 L182.40,65.97 L183.78,63.00 L185.16,60.17 L186.53,57.48 L187.91,54.93 L189.29,52.54 L190.67,50.31 L192.04,48.25 L193.42,46.37 L194.80,44.66 L196.18,43.14 L197.56,41.81 L198.93,40.68 L200.31,39.74 L201.69,39.00 L203.07,38.46 L204.44,38.13 L205.82,38.00 L207.20,38.08 L208.58,38.36 L209.96,38.84 L211.33,39.53 L212.71,40.42 L214.09,41.50 L215.47,42.78 L216.84,44.25 L218.22,45.91 L219.60,47.75 L220.98,49.76 L222.36,51.95 L223.73,54.30 L225.11,56.81 L226.49,59.46 L227.87,62.26 L229.24,65.19 L230.62,68.25 L232.00,71.43 L233.38,74.71 L234.76,78.08 L236.13,81.55 L237.51,85.09 L238.89,88.71 L240.27,92.37 L241.64,96.09 L243.02,99.83 L244.40,103.60 L245.78,107.39 L247.16,111.18 L248.53,114.95 L249.91,118.71 L251.29,122.43 L252.67,126.12 L254.04,129.75 L255.42,133.31 L256.80,136.81 L258.18,140.21 L259.56,143.53 L260.93,146.74 L262.31,149.83 L263.69,152.81 L265.07,155.65 L266.44,158.35 L267.82,160.91 L269.20,163.31 L270.58,165.55 L271.96,167.62 L273.33,169.52 L274.71,171.23 L276.09,172.76 L277.47,174.11 L278.84,175.25 L280.22,176.21 L281.60,176.96 L282.98,177.51 L284.36,177.85 L285.73,178.00 L287.11,177.93 L288.49,177.67 L289.87,177.19 L291.24,176.52 L292.62,175.65 L294.00,174.57\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n</svg>",
+      "options": [
+        "\\(5\\,\\text{cm};\\; 0{,}2\\,\\text{s}.\\)",
+        "\\(5\\,\\text{cm};\\; 0{,}4\\,\\text{s}.\\)",
+        "\\(10\\,\\text{cm};\\; 0{,}4\\,\\text{s}.\\)",
+        "\\(10\\,\\text{cm};\\; 0{,}2\\,\\text{s}.\\)"
+      ],
+      "answer": 1,
+      "explain": "Từ đồ thị \\(x - t\\): li độ cực đại là \\(A = 5\\,\\text{cm}\\); khoảng thời gian giữa hai lần liên tiếp vật ở biên dương (từ \\(t = 0\\) đến \\(t = 0{,}4\\,\\text{s}\\)) là chu kì \\(T = 0{,}4\\,\\text{s}\\)."
+    },
+    {
+      "id": "p1_q6",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Một chất điểm dao động điều hoà với phương trình \\(x = 4\\cos\\left(2\\pi t + \\dfrac{\\pi}{2}\\right)\\,\\text{(cm, s)}\\). Tốc độ cực đại của chất điểm là",
+      "options": [
+        "\\(4\\pi\\,\\text{cm/s}.\\)",
+        "\\(8\\pi\\,\\text{cm/s}.\\)",
+        "\\(2\\pi\\,\\text{cm/s}.\\)",
+        "\\(16\\pi\\,\\text{cm/s}.\\)"
+      ],
+      "answer": 1,
+      "explain": "Tốc độ cực đại \\(v_{\\max} = \\omega A = 2\\pi \\cdot 4 = 8\\pi\\,\\text{cm/s}\\)."
+    },
+    {
+      "id": "p1_q7",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Hai vật dao động điều hoà cùng tần số có đồ thị li độ \\(x_1\\) và \\(x_2\\) theo thời gian như hình vẽ bên. Độ lệch pha giữa hai dao động này bằng",
+      "diagramSvg": "<svg viewBox=\"0 0 360 220\" class=\"w-full max-w-[380px] h-auto mx-auto bg-white rounded-lg border border-slate-200 p-1\" role=\"img\" aria-label=\"Đồ thị hai dao động x1, x2 Câu 7\">\n  <defs>\n    <marker id=\"arr7\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#0f172a\"/>\n    </marker>\n  </defs>\n  <line x1=\"46\" y1=\"42.0\" x2=\"296.0\" y2=\"42.0\" stroke=\"#e2e8f0\" stroke-dasharray=\"3 3\"/>\n  <line x1=\"46\" y1=\"60.0\" x2=\"296.0\" y2=\"60.0\" stroke=\"#e2e8f0\" stroke-dasharray=\"3 3\"/>\n  <line x1=\"46\" y1=\"168.0\" x2=\"296.0\" y2=\"168.0\" stroke=\"#e2e8f0\" stroke-dasharray=\"3 3\"/>\n  <line x1=\"46\" y1=\"186.0\" x2=\"296.0\" y2=\"186.0\" stroke=\"#e2e8f0\" stroke-dasharray=\"3 3\"/>\n  <line x1=\"36\" y1=\"114\" x2=\"338\" y2=\"114\" stroke=\"#0f172a\" stroke-width=\"1.4\" marker-end=\"url(#arr7)\"/>\n  <line x1=\"46\" y1=\"206\" x2=\"46\" y2=\"20\" stroke=\"#0f172a\" stroke-width=\"1.4\" marker-end=\"url(#arr7)\"/>\n  <text x=\"340\" y=\"129\" font-size=\"11\" font-style=\"italic\" font-weight=\"600\" fill=\"#0f172a\">t (s)</text>\n  <text x=\"46\" y=\"13\" text-anchor=\"middle\" font-size=\"11\" font-style=\"italic\" font-weight=\"600\" fill=\"#0f172a\">x (cm)</text>\n  <text x=\"37\" y=\"127\" text-anchor=\"end\" font-size=\"10.5\" font-style=\"italic\" fill=\"#334155\">O</text>\n  <line x1=\"43\" y1=\"42.0\" x2=\"49\" y2=\"42.0\" stroke=\"#334155\" stroke-width=\"1\"/><text x=\"39\" y=\"46.0\" text-anchor=\"end\" font-size=\"10.5\" font-weight=\"600\" fill=\"#0f172a\">4</text><line x1=\"43\" y1=\"60.0\" x2=\"49\" y2=\"60.0\" stroke=\"#334155\" stroke-width=\"1\"/><text x=\"39\" y=\"64.0\" text-anchor=\"end\" font-size=\"10.5\" font-weight=\"600\" fill=\"#0f172a\">3</text><line x1=\"43\" y1=\"168.0\" x2=\"49\" y2=\"168.0\" stroke=\"#334155\" stroke-width=\"1\"/><text x=\"39\" y=\"172.0\" text-anchor=\"end\" font-size=\"10.5\" font-weight=\"600\" fill=\"#0f172a\">-3</text><line x1=\"43\" y1=\"186.0\" x2=\"49\" y2=\"186.0\" stroke=\"#334155\" stroke-width=\"1\"/><text x=\"39\" y=\"190.0\" text-anchor=\"end\" font-size=\"10.5\" font-weight=\"600\" fill=\"#0f172a\">-4</text>\n  <line x1=\"108.5\" y1=\"111\" x2=\"108.5\" y2=\"117\" stroke=\"#334155\" stroke-width=\"1\"/><text x=\"108.5\" y=\"130\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"3.5\" stroke-linejoin=\"round\">0,25</text><line x1=\"171.0\" y1=\"111\" x2=\"171.0\" y2=\"117\" stroke=\"#334155\" stroke-width=\"1\"/><text x=\"171.0\" y=\"130\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"3.5\" stroke-linejoin=\"round\">0,5</text><line x1=\"233.5\" y1=\"111\" x2=\"233.5\" y2=\"117\" stroke=\"#334155\" stroke-width=\"1\"/><text x=\"233.5\" y=\"130\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"3.5\" stroke-linejoin=\"round\">0,75</text><line x1=\"296.0\" y1=\"111\" x2=\"296.0\" y2=\"117\" stroke=\"#334155\" stroke-width=\"1\"/><text x=\"296.0\" y=\"130\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"3.5\" stroke-linejoin=\"round\">1,0</text>\n  <path d=\"M46.00,42.00 L47.46,42.05 L48.92,42.19 L50.38,42.43 L51.83,42.77 L53.29,43.21 L54.75,43.73 L56.21,44.36 L57.67,45.07 L59.12,45.88 L60.58,46.78 L62.04,47.77 L63.50,48.85 L64.96,50.02 L66.42,51.27 L67.88,52.61 L69.33,54.03 L70.79,55.53 L72.25,57.11 L73.71,58.76 L75.17,60.49 L76.62,62.29 L78.08,64.17 L79.54,66.10 L81.00,68.11 L82.46,70.17 L83.92,72.29 L85.38,74.47 L86.83,76.70 L88.29,78.98 L89.75,81.31 L91.21,83.69 L92.67,86.10 L94.12,88.55 L95.58,91.03 L97.04,93.55 L98.50,96.09 L99.96,98.66 L101.42,101.25 L102.88,103.86 L104.33,106.47 L105.79,109.10 L107.25,111.74 L108.71,114.38 L110.17,117.02 L111.62,119.65 L113.08,122.28 L114.54,124.89 L116.00,127.49 L117.46,130.07 L118.92,132.63 L120.38,135.17 L121.83,137.68 L123.29,140.15 L124.75,142.59 L126.21,145.00 L127.67,147.36 L129.12,149.67 L130.58,151.94 L132.04,154.16 L133.50,156.32 L134.96,158.43 L136.42,160.47 L137.88,162.46 L139.33,164.38 L140.79,166.23 L142.25,168.01 L143.71,169.72 L145.17,171.35 L146.62,172.91 L148.08,174.38 L149.54,175.78 L151.00,177.09 L152.46,178.32 L153.92,179.46 L155.38,180.52 L156.83,181.48 L158.29,182.36 L159.75,183.14 L161.21,183.83 L162.67,184.43 L164.12,184.93 L165.58,185.33 L167.04,185.64 L168.50,185.86 L169.96,185.98 L171.42,186.00 L172.88,185.92 L174.33,185.75 L175.79,185.48 L177.25,185.11 L178.71,184.65 L180.17,184.10 L181.62,183.45 L183.08,182.71 L184.54,181.87 L186.00,180.94 L187.46,179.93 L188.92,178.82 L190.38,177.63 L191.83,176.35 L193.29,174.99 L194.75,173.55 L196.21,172.03 L197.67,170.43 L199.12,168.75 L200.58,167.00 L202.04,165.18 L203.50,163.29 L204.96,161.33 L206.42,159.31 L207.88,157.23 L209.33,155.09 L210.79,152.90 L212.25,150.65 L213.71,148.36 L215.17,146.01 L216.62,143.63 L218.08,141.20 L219.54,138.74 L221.00,136.25 L222.46,133.73 L223.92,131.17 L225.38,128.60 L226.83,126.01 L228.29,123.40 L229.75,120.78 L231.21,118.14 L232.67,115.51 L234.13,112.87 L235.58,110.23 L237.04,107.60 L238.50,104.98 L239.96,102.36 L241.42,99.77 L242.88,97.19 L244.33,94.64 L245.79,92.11 L247.25,89.61 L248.71,87.14 L250.17,84.71 L251.62,82.32 L253.08,79.98 L254.54,77.67 L256.00,75.42 L257.46,73.22 L258.92,71.07 L260.38,68.98 L261.83,66.95 L263.29,64.99 L264.75,63.09 L266.21,61.26 L267.67,59.50 L269.12,57.81 L270.58,56.20 L272.04,54.66 L273.50,53.21 L274.96,51.84 L276.42,50.55 L277.88,49.34 L279.33,48.22 L280.79,47.20 L282.25,46.26 L283.71,45.41 L285.17,44.65 L286.62,43.99 L288.08,43.42 L289.54,42.95 L291.00,42.57 L292.46,42.29 L293.92,42.10 L295.38,42.01 L296.83,42.02 L298.29,42.12 L299.75,42.32 L301.21,42.62 L302.67,43.01 L304.12,43.50 L305.58,44.08 L307.04,44.75 L308.50,45.52\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2.1\"/>\n  <path d=\"M46.00,114.00 L47.46,112.02 L48.92,110.05 L50.38,108.07 L51.83,106.11 L53.29,104.16 L54.75,102.22 L56.21,100.30 L57.67,98.39 L59.12,96.51 L60.58,94.65 L62.04,92.81 L63.50,91.01 L64.96,89.23 L66.42,87.49 L67.88,85.79 L69.33,84.12 L70.79,82.49 L72.25,80.90 L73.71,79.36 L75.17,77.87 L76.62,76.42 L78.08,75.02 L79.54,73.68 L81.00,72.39 L82.46,71.16 L83.92,69.98 L85.38,68.87 L86.83,67.81 L88.29,66.82 L89.75,65.89 L91.21,65.02 L92.67,64.22 L94.12,63.49 L95.58,62.82 L97.04,62.22 L98.50,61.70 L99.96,61.24 L101.42,60.85 L102.88,60.54 L104.33,60.30 L105.79,60.13 L107.25,60.03 L108.71,60.00 L110.17,60.05 L111.62,60.17 L113.08,60.36 L114.54,60.62 L116.00,60.96 L117.46,61.36 L118.92,61.84 L120.38,62.39 L121.83,63.00 L123.29,63.69 L124.75,64.44 L126.21,65.26 L127.67,66.15 L129.12,67.09 L130.58,68.11 L132.04,69.18 L133.50,70.31 L134.96,71.51 L136.42,72.76 L137.88,74.06 L139.33,75.42 L140.79,76.83 L142.25,78.29 L143.71,79.80 L145.17,81.35 L146.62,82.95 L148.08,84.59 L149.54,86.27 L151.00,87.99 L152.46,89.74 L153.92,91.52 L155.38,93.34 L156.83,95.18 L158.29,97.04 L159.75,98.93 L161.21,100.84 L162.67,102.77 L164.12,104.72 L165.58,106.67 L167.04,108.64 L168.50,110.61 L169.96,112.59 L171.42,114.57 L172.88,116.54 L174.33,118.52 L175.79,120.49 L177.25,122.45 L178.71,124.40 L180.17,126.33 L181.62,128.25 L183.08,130.15 L184.54,132.03 L186.00,133.88 L187.46,135.71 L188.92,137.50 L190.38,139.27 L191.83,141.00 L193.29,142.70 L194.75,144.35 L196.21,145.97 L197.67,147.54 L199.12,149.07 L200.58,150.55 L202.04,151.98 L203.50,153.36 L204.96,154.69 L206.42,155.97 L207.88,157.18 L209.33,158.34 L210.79,159.44 L212.25,160.48 L213.71,161.46 L215.17,162.37 L216.62,163.22 L218.08,164.00 L219.54,164.71 L221.00,165.36 L222.46,165.93 L223.92,166.44 L225.38,166.88 L226.83,167.24 L228.29,167.54 L229.75,167.76 L231.21,167.91 L232.67,167.99 L234.13,167.99 L235.58,167.93 L237.04,167.79 L238.50,167.57 L239.96,167.29 L241.42,166.93 L242.88,166.51 L244.33,166.01 L245.79,165.44 L247.25,164.81 L248.71,164.10 L250.17,163.33 L251.62,162.49 L253.08,161.59 L254.54,160.62 L256.00,159.59 L257.46,158.50 L258.92,157.35 L260.38,156.14 L261.83,154.88 L263.29,153.56 L264.75,152.18 L266.21,150.76 L267.67,149.28 L269.12,147.76 L270.58,146.20 L272.04,144.59 L273.50,142.93 L274.96,141.24 L276.42,139.52 L277.88,137.76 L279.33,135.96 L280.79,134.14 L282.25,132.29 L283.71,130.42 L285.17,128.52 L286.62,126.61 L288.08,124.67 L289.54,122.73 L291.00,120.77 L292.46,118.80 L293.92,116.83 L295.38,114.85 L296.83,112.87 L298.29,110.89 L299.75,108.92 L301.21,106.95 L302.67,104.99 L304.12,103.05 L305.58,101.12 L307.04,99.21 L308.50,97.31\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2.0\" stroke-dasharray=\"5 4\"/>\n  <g transform=\"translate(284, 16)\">\n    <rect x=\"-4\" y=\"-8\" width=\"72\" height=\"36\" rx=\"5\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/>\n    <line x1=\"2\" y1=\"2\" x2=\"26\" y2=\"2\" stroke=\"#0f172a\" stroke-width=\"2.1\"/>\n    <text x=\"32\" y=\"6\" font-size=\"11\" font-style=\"italic\" fill=\"#0f172a\">x₁</text>\n    <line x1=\"2\" y1=\"18\" x2=\"26\" y2=\"18\" stroke=\"#0f766e\" stroke-width=\"2.0\" stroke-dasharray=\"5 3\"/>\n    <text x=\"32\" y=\"22\" font-size=\"11\" font-style=\"italic\" fill=\"#0f766e\">x₂</text>\n  </g>\n</svg>",
+      "options": [
+        "\\(0.\\)",
+        "\\(\\pi.\\)",
+        "\\(\\dfrac{\\pi}{2}.\\)",
+        "\\(\\dfrac{\\pi}{3}.\\)"
+      ],
+      "answer": 2,
+      "explain": "Tại \\(t = 0\\), \\(x_1 = +4\\,\\text{cm}\\) (biên dương) còn \\(x_2 = 0\\) và đang đi theo chiều dương; hai dao động vuông pha nhau nên độ lệch pha là \\(\\Delta\\varphi = \\dfrac{\\pi}{2}\\)."
+    },
+    {
+      "id": "p1_q8",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Một vật nhỏ khối lượng \\(m = 0{,}2\\,\\text{kg}\\) dao động điều hoà với biên độ \\(A = 5\\,\\text{cm}\\) và tần số góc \\(\\omega = 10\\,\\text{rad/s}\\). Cơ năng của vật là",
+      "options": [
+        "\\(25\\,\\text{mJ}.\\)",
+        "\\(50\\,\\text{mJ}.\\)",
+        "\\(2{,}5\\,\\text{J}.\\)",
+        "\\(0{,}25\\,\\text{J}.\\)"
+      ],
+      "answer": 0,
+      "explain": "Đổi \\(A = 0{,}05\\,\\text{m}\\). Cơ năng \\(W = \\dfrac{1}{2}m\\omega^2 A^2 = \\dfrac{1}{2}\\cdot 0{,}2 \\cdot 10^2 \\cdot (0{,}05)^2 = 0{,}025\\,\\text{J} = 25\\,\\text{mJ}\\)."
+    },
+    {
+      "id": "p1_q9",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Bước sóng \\(\\lambda\\) là khoảng cách giữa hai điểm gần nhau nhất",
+      "options": [
+        "trên cùng một phương truyền sóng dao động cùng pha nhau.",
+        "trên cùng một phương truyền sóng dao động ngược pha nhau.",
+        "trên cùng một phương truyền sóng dao động vuông pha nhau.",
+        "trên mặt sóng dao động cùng pha nhau."
+      ],
+      "answer": 0,
+      "explain": "Bước sóng \\(\\lambda\\) là khoảng cách giữa hai điểm gần nhau nhất trên cùng một phương truyền sóng dao động cùng pha nhau."
+    },
+    {
+      "id": "p1_q10",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Sóng nào sau đây là sóng dọc?",
+      "options": [
+        "Sóng trên mặt nước.",
+        "Sóng âm truyền trong không khí.",
+        "Sóng truyền trên sợi dây đàn.",
+        "Sóng ánh sáng."
+      ],
+      "answer": 1,
+      "explain": "Sóng âm truyền trong không khí là sóng dọc (các phần tử khí dao động dọc theo phương truyền sóng)."
+    },
+    {
+      "id": "p1_q11",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Trong chân không, sóng điện từ có bước sóng lớn nhất trong các bức xạ sau là",
+      "options": [
+        "tia X.",
+        "ánh sáng nhìn thấy.",
+        "tia hồng ngoại.",
+        "sóng vô tuyến."
+      ],
+      "answer": 3,
+      "explain": "Trong thang sóng điện từ, sóng vô tuyến có bước sóng lớn nhất."
+    },
+    {
+      "id": "p1_q12",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Khoảng cách giữa hai nút sóng liên tiếp trên một sợi dây có sóng dừng là",
+      "options": [
+        "\\(\\lambda.\\)",
+        "\\(\\dfrac{\\lambda}{2}.\\)",
+        "\\(\\dfrac{\\lambda}{4}.\\)",
+        "\\(2\\lambda.\\)"
+      ],
+      "answer": 1,
+      "explain": "Trên sợi dây có sóng dừng, hai nút sóng liên tiếp cách nhau \\(\\dfrac{\\lambda}{2}\\)."
+    },
+    {
+      "id": "p1_q13",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Một sóng cơ có tần số \\(f = 25\\,\\text{Hz}\\) truyền trên mặt nước với tốc độ \\(v = 1{,}5\\,\\text{m/s}\\). Bước sóng của sóng này là",
+      "options": [
+        "\\(3\\,\\text{cm}.\\)",
+        "\\(6\\,\\text{cm}.\\)",
+        "\\(12\\,\\text{cm}.\\)",
+        "\\(60\\,\\text{cm}.\\)"
+      ],
+      "answer": 1,
+      "explain": "\\(\\lambda = \\dfrac{v}{f} = \\dfrac{1{,}5}{25} = 0{,}06\\,\\text{m} = 6\\,\\text{cm}\\)."
+    },
+    {
+      "id": "p1_q14",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Trong thí nghiệm giao thoa sóng cơ với hai nguồn kết hợp cùng pha, tại điểm \\(M\\) có hiệu đường đi đến hai nguồn là \\(d_2 - d_1 = 3\\lambda\\). Tại \\(M\\) có",
+      "options": [
+        "cực đại giao thoa bậc 3.",
+        "cực tiểu giao thoa thứ 3.",
+        "cực đại giao thoa bậc 6.",
+        "cực tiểu giao thoa thứ 4."
+      ],
+      "answer": 0,
+      "explain": "Hai nguồn kết hợp cùng pha, tại điểm có \\(d_2 - d_1 = k\\lambda\\) với \\(k = 3\\) là cực đại giao thoa bậc 3."
+    },
+    {
+      "id": "p1_q15",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Một sóng hình sin truyền theo trục \\(Ox\\) có đồ thị li độ \\(u\\) theo toạ độ \\(x\\) tại một thời điểm như hình vẽ bên. Bước sóng của sóng là",
+      "diagramSvg": "<svg viewBox=\"0 0 350 210\" class=\"w-full max-w-[360px] h-auto mx-auto bg-white rounded-lg border border-slate-200 p-1\" role=\"img\" aria-label=\"Đồ thị sóng u-x Câu 15\">\n  <defs>\n    <marker id=\"arr15\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#0f172a\"/>\n    </marker>\n  </defs>\n  <line x1=\"46\" y1=\"42.0\" x2=\"298.0\" y2=\"42.0\" stroke=\"#cbd5e1\" stroke-dasharray=\"4 3\"/>\n  <line x1=\"46\" y1=\"174.0\" x2=\"298.0\" y2=\"174.0\" stroke=\"#cbd5e1\" stroke-dasharray=\"4 3\"/>\n  <line x1=\"36\" y1=\"108\" x2=\"324\" y2=\"108\" stroke=\"#0f172a\" stroke-width=\"1.4\" marker-end=\"url(#arr15)\"/>\n  <line x1=\"46\" y1=\"196\" x2=\"46\" y2=\"20\" stroke=\"#0f172a\" stroke-width=\"1.4\" marker-end=\"url(#arr15)\"/>\n  <text x=\"326\" y=\"123\" font-size=\"11\" font-style=\"italic\" font-weight=\"600\" fill=\"#0f172a\">x (cm)</text>\n  <text x=\"46\" y=\"13\" text-anchor=\"middle\" font-size=\"11\" font-style=\"italic\" font-weight=\"600\" fill=\"#0f172a\">u (cm)</text>\n  <text x=\"37\" y=\"122\" text-anchor=\"end\" font-size=\"10.5\" font-style=\"italic\" fill=\"#334155\">O</text>\n  <text x=\"38\" y=\"46.0\" text-anchor=\"end\" font-size=\"11\" font-weight=\"600\" fill=\"#0f172a\">4</text>\n  <text x=\"38\" y=\"178.0\" text-anchor=\"end\" font-size=\"11\" font-weight=\"600\" fill=\"#0f172a\">-4</text>\n  <line x1=\"88.0\" y1=\"105\" x2=\"88.0\" y2=\"111\" stroke=\"#334155\" stroke-width=\"1\"/><text x=\"88.0\" y=\"124\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"3.5\" stroke-linejoin=\"round\">10</text><line x1=\"130.0\" y1=\"105\" x2=\"130.0\" y2=\"111\" stroke=\"#334155\" stroke-width=\"1\"/><text x=\"130.0\" y=\"124\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"3.5\" stroke-linejoin=\"round\">20</text><line x1=\"172.0\" y1=\"105\" x2=\"172.0\" y2=\"111\" stroke=\"#334155\" stroke-width=\"1\"/><text x=\"172.0\" y=\"124\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"3.5\" stroke-linejoin=\"round\">30</text><line x1=\"214.0\" y1=\"105\" x2=\"214.0\" y2=\"111\" stroke=\"#334155\" stroke-width=\"1\"/><text x=\"214.0\" y=\"124\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"3.5\" stroke-linejoin=\"round\">40</text><line x1=\"256.0\" y1=\"105\" x2=\"256.0\" y2=\"111\" stroke=\"#334155\" stroke-width=\"1\"/><text x=\"256.0\" y=\"124\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"3.5\" stroke-linejoin=\"round\">50</text><line x1=\"298.0\" y1=\"105\" x2=\"298.0\" y2=\"111\" stroke=\"#334155\" stroke-width=\"1\"/><text x=\"298.0\" y=\"124\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"3.5\" stroke-linejoin=\"round\">60</text>\n  <path d=\"M46.00,108.00 L47.45,104.43 L48.89,100.87 L50.34,97.33 L51.79,93.83 L53.23,90.36 L54.68,86.95 L56.13,83.60 L57.57,80.32 L59.02,77.12 L60.47,74.01 L61.91,71.00 L63.36,68.10 L64.81,65.31 L66.25,62.65 L67.70,60.13 L69.15,57.74 L70.59,55.50 L72.04,53.41 L73.49,51.49 L74.93,49.73 L76.38,48.14 L77.83,46.72 L79.27,45.48 L80.72,44.43 L82.17,43.56 L83.61,42.89 L85.06,42.40 L86.51,42.10 L87.95,42.00 L89.40,42.09 L90.85,42.37 L92.29,42.85 L93.74,43.51 L95.19,44.37 L96.63,45.41 L98.08,46.63 L99.53,48.04 L100.97,49.62 L102.42,51.37 L103.87,53.28 L105.31,55.36 L106.76,57.59 L108.21,59.97 L109.65,62.49 L111.10,65.14 L112.55,67.91 L113.99,70.81 L115.44,73.81 L116.89,76.91 L118.33,80.11 L119.78,83.38 L121.23,86.73 L122.67,90.14 L124.12,93.60 L125.57,97.11 L127.01,100.64 L128.46,104.20 L129.91,107.77 L131.35,111.34 L132.80,114.90 L134.25,118.44 L135.69,121.95 L137.14,125.42 L138.59,128.83 L140.03,132.19 L141.48,135.47 L142.93,138.68 L144.37,141.79 L145.82,144.81 L147.27,147.72 L148.71,150.51 L150.16,153.18 L151.61,155.72 L153.05,158.11 L154.50,160.36 L155.95,162.46 L157.39,164.39 L158.84,166.17 L160.29,167.77 L161.73,169.19 L163.18,170.44 L164.63,171.51 L166.07,172.39 L167.52,173.08 L168.97,173.58 L170.41,173.88 L171.86,174.00 L173.31,173.92 L174.75,173.65 L176.20,173.19 L177.65,172.53 L179.09,171.69 L180.54,170.66 L181.99,169.45 L183.43,168.06 L184.88,166.49 L186.33,164.75 L187.77,162.84 L189.22,160.78 L190.67,158.56 L192.11,156.19 L193.56,153.68 L195.01,151.04 L196.45,148.27 L197.90,145.38 L199.35,142.39 L200.79,139.29 L202.24,136.10 L203.69,132.83 L205.13,129.49 L206.58,126.08 L208.03,122.62 L209.47,119.12 L210.92,115.59 L212.37,112.03 L213.81,108.46 L215.26,104.89 L216.71,101.33 L218.15,97.79 L219.60,94.28 L221.05,90.81 L222.49,87.39 L223.94,84.03 L225.39,80.74 L226.83,77.52 L228.28,74.40 L229.73,71.38 L231.17,68.46 L232.62,65.66 L234.07,62.99 L235.51,60.44 L236.96,58.04 L238.41,55.78 L239.85,53.67 L241.30,51.73 L242.75,49.94 L244.19,48.33 L245.64,46.89 L247.09,45.63 L248.53,44.56 L249.98,43.67 L251.43,42.96 L252.87,42.45 L254.32,42.13 L255.77,42.00 L257.21,42.07 L258.66,42.33 L260.11,42.78 L261.55,43.42 L263.00,44.25 L264.45,45.27 L265.89,46.47 L267.34,47.85 L268.79,49.40 L270.23,51.13 L271.68,53.03 L273.13,55.08 L274.57,57.29 L276.02,59.65 L277.47,62.15 L278.91,64.79 L280.36,67.55 L281.81,70.43 L283.25,73.42 L284.70,76.51 L286.15,79.69 L287.59,82.96 L289.04,86.29 L290.49,89.70 L291.93,93.15 L293.38,96.65 L294.83,100.19 L296.27,103.74 L297.72,107.31 L299.17,110.88 L300.61,114.44 L302.06,117.98 L303.51,121.50 L304.95,124.97 L306.40,128.40\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n</svg>",
+      "options": [
+        "\\(20\\,\\text{cm}.\\)",
+        "\\(40\\,\\text{cm}.\\)",
+        "\\(60\\,\\text{cm}.\\)",
+        "\\(80\\,\\text{cm}.\\)"
+      ],
+      "answer": 1,
+      "explain": "Từ đồ thị \\(u - x\\), một bước sóng đầy đủ kéo dài từ \\(x = 0\\) đến \\(x = 40\\,\\text{cm}\\) nên \\(\\lambda = 40\\,\\text{cm}\\)."
+    },
+    {
+      "id": "p1_q16",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Trong thí nghiệm Young về giao thoa ánh sáng, khoảng cách giữa hai khe là \\(a = 1\\,\\text{mm}\\), khoảng cách từ mặt phẳng chứa hai khe đến màn là \\(D = 1{,}5\\,\\text{m}\\), bước sóng ánh sáng là \\(\\lambda = 0{,}6\\,\\mu\\text{m}\\). Khoảng vân trên màn là",
+      "options": [
+        "\\(0{,}45\\,\\text{mm}.\\)",
+        "\\(0{,}9\\,\\text{mm}.\\)",
+        "\\(1{,}8\\,\\text{mm}.\\)",
+        "\\(0{,}6\\,\\text{mm}.\\)"
+      ],
+      "answer": 1,
+      "explain": "Khoảng vân trên màn là \\(i = \\dfrac{\\lambda D}{a} = \\dfrac{0{,}6 \\cdot 1{,}5}{1} = 0{,}9\\,\\text{mm}\\)."
+    },
+    {
+      "id": "p2_q1",
+      "section": "part2",
+      "type": "tf",
+      "points": 1,
+      "prompt": "Một con lắc lò xo có vật nhỏ khối lượng \\(m = 0{,}1\\,\\text{kg}\\) dao động điều hoà với đồ thị li độ – thời gian như hình vẽ bên. Xét tính Đúng/Sai của các mệnh đề sau:",
+      "diagramSvg": "<svg viewBox=\"0 0 350 210\" class=\"w-full max-w-[360px] h-auto mx-auto bg-white rounded-lg border border-slate-200 p-1\" role=\"img\" aria-label=\"Đồ thị x-t Câu 17\">\n  <defs>\n    <marker id=\"arr17\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#0f172a\"/>\n    </marker>\n  </defs>\n  <line x1=\"46\" y1=\"42.0\" x2=\"295.6\" y2=\"42.0\" stroke=\"#cbd5e1\" stroke-dasharray=\"4 3\"/>\n  <line x1=\"46\" y1=\"174.0\" x2=\"295.6\" y2=\"174.0\" stroke=\"#cbd5e1\" stroke-dasharray=\"4 3\"/>\n  <line x1=\"36\" y1=\"108\" x2=\"328\" y2=\"108\" stroke=\"#0f172a\" stroke-width=\"1.4\" marker-end=\"url(#arr17)\"/>\n  <line x1=\"46\" y1=\"196\" x2=\"46\" y2=\"20\" stroke=\"#0f172a\" stroke-width=\"1.4\" marker-end=\"url(#arr17)\"/>\n  <text x=\"330\" y=\"123\" font-size=\"11.5\" font-style=\"italic\" font-weight=\"600\" fill=\"#0f172a\">t (s)</text>\n  <text x=\"46\" y=\"13\" text-anchor=\"middle\" font-size=\"11.5\" font-style=\"italic\" font-weight=\"600\" fill=\"#0f172a\">x (cm)</text>\n  <text x=\"37\" y=\"122\" text-anchor=\"end\" font-size=\"10.5\" font-style=\"italic\" fill=\"#334155\">O</text>\n  <text x=\"38\" y=\"46.0\" text-anchor=\"end\" font-size=\"11\" font-weight=\"600\" fill=\"#0f172a\">4</text>\n  <text x=\"38\" y=\"178.0\" text-anchor=\"end\" font-size=\"11\" font-weight=\"600\" fill=\"#0f172a\">-4</text>\n  <line x1=\"94.0\" y1=\"105\" x2=\"94.0\" y2=\"111\" stroke=\"#334155\" stroke-width=\"1\"/><text x=\"94.0\" y=\"124\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"3.5\" stroke-linejoin=\"round\">0,1</text><line x1=\"142.0\" y1=\"105\" x2=\"142.0\" y2=\"111\" stroke=\"#334155\" stroke-width=\"1\"/><text x=\"142.0\" y=\"124\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"3.5\" stroke-linejoin=\"round\">0,2</text><line x1=\"190.0\" y1=\"105\" x2=\"190.0\" y2=\"111\" stroke=\"#334155\" stroke-width=\"1\"/><text x=\"190.0\" y=\"124\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"3.5\" stroke-linejoin=\"round\">0,3</text><line x1=\"238.0\" y1=\"105\" x2=\"238.0\" y2=\"111\" stroke=\"#334155\" stroke-width=\"1\"/><text x=\"238.0\" y=\"124\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"3.5\" stroke-linejoin=\"round\">0,4</text><line x1=\"286.0\" y1=\"105\" x2=\"286.0\" y2=\"111\" stroke=\"#334155\" stroke-width=\"1\"/><text x=\"286.0\" y=\"124\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"3.5\" stroke-linejoin=\"round\">0,5</text>\n  <path d=\"M46.00,108.00 L47.39,105.01 L48.77,102.02 L50.16,99.04 L51.55,96.09 L52.93,93.15 L54.32,90.25 L55.71,87.39 L57.09,84.56 L58.48,81.79 L59.87,79.07 L61.25,76.41 L62.64,73.81 L64.03,71.28 L65.41,68.83 L66.80,66.46 L68.19,64.18 L69.57,61.99 L70.96,59.89 L72.35,57.89 L73.73,55.99 L75.12,54.20 L76.51,52.52 L77.89,50.96 L79.28,49.51 L80.67,48.18 L82.05,46.98 L83.44,45.90 L84.83,44.95 L86.21,44.13 L87.60,43.44 L88.99,42.89 L90.37,42.46 L91.76,42.18 L93.15,42.03 L94.53,42.01 L95.92,42.13 L97.31,42.39 L98.69,42.78 L100.08,43.30 L101.47,43.96 L102.85,44.75 L104.24,45.67 L105.63,46.72 L107.01,47.89 L108.40,49.19 L109.79,50.61 L111.17,52.15 L112.56,53.80 L113.95,55.57 L115.33,57.44 L116.72,59.42 L118.11,61.49 L119.49,63.67 L120.88,65.93 L122.27,68.28 L123.65,70.71 L125.04,73.22 L126.43,75.80 L127.81,78.45 L129.20,81.16 L130.59,83.92 L131.97,86.73 L133.36,89.59 L134.75,92.48 L136.13,95.41 L137.52,98.36 L138.91,101.33 L140.29,104.32 L141.68,107.31 L143.07,110.30 L144.45,113.29 L145.84,116.27 L147.23,119.23 L148.61,122.17 L150.00,125.08 L151.39,127.96 L152.77,130.79 L154.16,133.58 L155.55,136.31 L156.93,138.99 L158.32,141.60 L159.71,144.14 L161.09,146.61 L162.48,149.00 L163.87,151.30 L165.25,153.51 L166.64,155.64 L168.03,157.66 L169.41,159.58 L170.80,161.40 L172.19,163.10 L173.57,164.69 L174.96,166.17 L176.35,167.52 L177.73,168.75 L179.12,169.86 L180.51,170.84 L181.89,171.69 L183.28,172.41 L184.67,173.00 L186.05,173.45 L187.44,173.77 L188.83,173.95 L190.21,174.00 L191.60,173.91 L192.99,173.69 L194.37,173.33 L195.76,172.83 L197.15,172.20 L198.53,171.44 L199.92,170.55 L201.31,169.53 L202.69,168.39 L204.08,167.12 L205.47,165.72 L206.85,164.21 L208.24,162.59 L209.63,160.85 L211.01,159.00 L212.40,157.05 L213.79,154.99 L215.17,152.84 L216.56,150.60 L217.95,148.27 L219.33,145.86 L220.72,143.36 L222.11,140.80 L223.49,138.17 L224.88,135.47 L226.27,132.72 L227.65,129.92 L229.04,127.08 L230.43,124.19 L231.81,121.27 L233.20,118.32 L234.59,115.36 L235.97,112.37 L237.36,109.38 L238.75,106.39 L240.13,103.40 L241.52,100.41 L242.91,97.45 L244.29,94.50 L245.68,91.59 L247.07,88.70 L248.45,85.86 L249.84,83.06 L251.23,80.32 L252.61,77.63 L254.00,75.00 L255.39,72.44 L256.77,69.96 L258.16,67.55 L259.55,65.22 L260.93,62.99 L262.32,60.84 L263.71,58.80 L265.09,56.85 L266.48,55.01 L267.87,53.28 L269.25,51.67 L270.64,50.16 L272.03,48.78 L273.41,47.52 L274.80,46.38 L276.19,45.37 L277.57,44.49 L278.96,43.74 L280.35,43.13 L281.73,42.64 L283.12,42.29 L284.51,42.08 L285.89,42.00 L287.28,42.06 L288.67,42.25 L290.05,42.58 L291.44,43.04 L292.83,43.64 L294.21,44.37 L295.60,45.23\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n</svg>",
+      "statements": [
+        {
+          "text": "Biên độ dao động của vật là \\(4\\,\\text{cm}\\).",
+          "answer": true
+        },
+        {
+          "text": "Chu kì dao động của vật là \\(T = 0{,}4\\,\\text{s}\\).",
+          "answer": true
+        },
+        {
+          "text": "Tốc độ cực đại của vật là \\(10\\pi\\,\\text{cm/s}\\).",
+          "answer": false
+        },
+        {
+          "text": "Khi vật có li độ \\(x = 2\\,\\text{cm}\\), động năng của vật bằng 3 lần thế năng.",
+          "answer": true
+        }
+      ],
+      "explain": "Từ đồ thị \\(x - t\\): <b>a)</b> Biên độ cực đại là \\(A = 4\\,\\text{cm}\\) → <b>Đúng</b>. <b>b)</b> Vật đi từ \\(O\\) đến \\(O\\) theo chiều dương mất \\(T = 0{,}4\\,\\text{s}\\) → <b>Đúng</b>. <b>c)</b> Tần số góc \\(\\omega = \\dfrac{2\\pi}{T} = 5\\pi\\,\\text{rad/s}\\); tốc độ cực đại \\(v_{\\max} = \\omega A = 20\\pi\\,\\text{cm/s}\\) → <b>Sai</b>. <b>d)</b> Khi \\(x = 2\\,\\text{cm} = \\dfrac{A}{2}\\) thì \\(W_t = \\dfrac{W}{4} \\Rightarrow W_d = \\dfrac{3W}{4} = 3W_t\\) → <b>Đúng</b>."
+    },
+    {
+      "id": "p2_q2",
+      "section": "part2",
+      "type": "tf",
+      "points": 1,
+      "prompt": "Trong thí nghiệm giao thoa sóng trên mặt nước, hai nguồn kết hợp cùng pha \\(S_1,\\; S_2\\) cách nhau \\(S_1S_2 = 16\\,\\text{cm}\\), dao động với tần số \\(f = 20\\,\\text{Hz}\\). Tốc độ truyền sóng trên mặt nước là \\(v = 60\\,\\text{cm/s}\\). Xét tính Đúng/Sai của các mệnh đề sau:",
+      "statements": [
+        {
+          "text": "Bước sóng của sóng trên mặt nước là \\(\\lambda = 3\\,\\text{cm}\\).",
+          "answer": true
+        },
+        {
+          "text": "Trung điểm \\(O\\) của đoạn thẳng \\(S_1S_2\\) là một cực đại giao thoa.",
+          "answer": true
+        },
+        {
+          "text": "Trên đoạn thẳng \\(S_1S_2\\) (không kể hai nguồn) có tất cả 10 cực đại giao thoa.",
+          "answer": false
+        },
+        {
+          "text": "Điểm \\(M\\) trên mặt nước cách \\(S_1\\) một đoạn \\(12\\,\\text{cm}\\) và cách \\(S_2\\) một đoạn \\(19{,}5\\,\\text{cm}\\) nằm trên đường cực tiểu giao thoa.",
+          "answer": true
+        }
+      ],
+      "explain": "<b>a)</b> Bước sóng \\(\\lambda = \\dfrac{v}{f} = \\dfrac{60}{20} = 3\\,\\text{cm}\\) → <b>Đúng</b>. <b>b)</b> Hai nguồn cùng pha nên trung điểm \\(O\\) có \\(d_2 - d_1 = 0\\) là cực đại giao thoa → <b>Đúng</b>. <b>c)</b> Số cực đại trên đoạn \\(S_1S_2\\) thoả \\(-\\dfrac{S_1S_2}{\\lambda} < k < \\dfrac{S_1S_2}{\\lambda} \\Leftrightarrow -5{,}33 < k < 5{,}33 \\Rightarrow k \\in \\{-5, -4, \\dots, 5\\}\\), có 11 cực đại → <b>Sai</b>. <b>d)</b> Tại \\(M\\): \\(d_2 - d_1 = 19{,}5 - 12 = 7{,}5\\,\\text{cm} = 2{,}5\\lambda\\) nên \\(M\\) nằm trên đường cực tiểu giao thoa → <b>Đúng</b>."
+    },
+    {
+      "id": "p3_q1",
+      "section": "part3",
+      "type": "fill",
+      "points": 0.25,
+      "prompt": "Một vật nhỏ dao động điều hoà với biên độ \\(A = 8\\,\\text{cm}\\) và chu kì \\(T = 0{,}48\\,\\text{s}\\). Khoảng thời gian ngắn nhất để vật đi từ vị trí có li độ \\(x_1 = 4\\,\\text{cm}\\) theo chiều dương đến vị trí có li độ \\(x_2 = -4\\sqrt{2}\\,\\text{cm}\\) bằng bao nhiêu giây?",
+      "placeholder": "Ví dụ: 0,26",
+      "answer": [
+        "0.26",
+        "0,26"
+      ],
+      "numericTolerance": 0.005,
+      "explain": "Sử dụng vòng tròn lượng giác với \\(A = 8\\,\\text{cm}\\): tại \\(x_1 = 4\\,\\text{cm} = \\dfrac{A}{2}\\) theo chiều dương có pha \\(\\varphi_1 = -\\dfrac{\\pi}{3}\\); vị trí \\(x_2 = -4\\sqrt{2}\\,\\text{cm} = -\\dfrac{A\\sqrt{2}}{2}\\) gần nhất theo chiều chuyển động có pha \\(\\varphi_2 = \\dfrac{3\\pi}{4}\\). Góc quét nhỏ nhất: \\(\\Delta\\varphi = \\dfrac{\\pi}{3} + \\dfrac{3\\pi}{4} = \\dfrac{13\\pi}{12}\\). Thời gian ngắn nhất: \\(\\Delta t = \\dfrac{\\Delta\\varphi}{2\\pi}T = \\dfrac{13}{24}\\cdot 0{,}48 = 0{,}26\\,\\text{s}\\). <b>Đáp số: 0,26.</b>"
+    },
+    {
+      "id": "p3_q2",
+      "section": "part3",
+      "type": "fill",
+      "points": 0.25,
+      "prompt": "Một vật nhỏ khối lượng \\(m = 0{,}4\\,\\text{kg}\\) dao động điều hoà có đồ thị động năng \\(W_d\\) phụ thuộc thời gian \\(t\\) như hình vẽ bên. Lấy \\(\\pi^2 = 10\\). Biên độ dao động của vật bằng bao nhiêu centimét?",
+      "diagramSvg": "<svg viewBox=\"0 0 350 210\" class=\"w-full max-w-[360px] h-auto mx-auto bg-white rounded-lg border border-slate-200 p-1\" role=\"img\" aria-label=\"Đồ thị động năng Wd-t Câu 20\">\n  <defs>\n    <marker id=\"arr20\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#0f172a\"/>\n    </marker>\n  </defs>\n  <line x1=\"56\" y1=\"46.0\" x2=\"288.0\" y2=\"46.0\" stroke=\"#cbd5e1\" stroke-dasharray=\"4 3\"/>\n  <line x1=\"56\" y1=\"110.0\" x2=\"288.0\" y2=\"110.0\" stroke=\"#e2e8f0\" stroke-dasharray=\"3 3\"/>\n  <line x1=\"114.0\" y1=\"174\" x2=\"114.0\" y2=\"46.0\" stroke=\"#cbd5e1\" stroke-dasharray=\"3 3\"/>\n  <line x1=\"230.0\" y1=\"174\" x2=\"230.0\" y2=\"46.0\" stroke=\"#cbd5e1\" stroke-dasharray=\"3 3\"/>\n  <line x1=\"48\" y1=\"174\" x2=\"328\" y2=\"174\" stroke=\"#0f172a\" stroke-width=\"1.4\" marker-end=\"url(#arr20)\"/>\n  <line x1=\"56\" y1=\"184\" x2=\"56\" y2=\"20\" stroke=\"#0f172a\" stroke-width=\"1.4\" marker-end=\"url(#arr20)\"/>\n  <text x=\"330\" y=\"189\" font-size=\"11.5\" font-style=\"italic\" font-weight=\"600\" fill=\"#0f172a\">t (s)</text>\n  <text x=\"56\" y=\"13\" text-anchor=\"middle\" font-size=\"11.5\" font-style=\"italic\" font-weight=\"600\" fill=\"#0f172a\">W<tspan dy=\"3\" font-size=\"9\">d</tspan><tspan dy=\"-3\"> (J)</tspan></text>\n  <text x=\"48\" y=\"188\" text-anchor=\"end\" font-size=\"10.5\" font-style=\"italic\" fill=\"#334155\">O</text>\n  <text x=\"48\" y=\"50.0\" text-anchor=\"end\" font-size=\"10.5\" font-weight=\"600\" fill=\"#0f172a\">0,08</text>\n  <text x=\"48\" y=\"114.0\" text-anchor=\"end\" font-size=\"10.5\" font-weight=\"600\" fill=\"#0f172a\">0,04</text>\n  <line x1=\"114.0\" y1=\"171\" x2=\"114.0\" y2=\"177\" stroke=\"#334155\" stroke-width=\"1\"/><text x=\"114.0\" y=\"190\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"3.5\" stroke-linejoin=\"round\">0,1</text><line x1=\"172.0\" y1=\"171\" x2=\"172.0\" y2=\"177\" stroke=\"#334155\" stroke-width=\"1\"/><text x=\"172.0\" y=\"190\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"3.5\" stroke-linejoin=\"round\">0,2</text><line x1=\"230.0\" y1=\"171\" x2=\"230.0\" y2=\"177\" stroke=\"#334155\" stroke-width=\"1\"/><text x=\"230.0\" y=\"190\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"3.5\" stroke-linejoin=\"round\">0,3</text><line x1=\"288.0\" y1=\"171\" x2=\"288.0\" y2=\"177\" stroke=\"#334155\" stroke-width=\"1\"/><text x=\"288.0\" y=\"190\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"3.5\" stroke-linejoin=\"round\">0,4</text>\n  <path d=\"M56.00,174.00 L57.34,173.83 L58.67,173.33 L60.01,172.50 L61.35,171.33 L62.69,169.85 L64.02,168.05 L65.36,165.95 L66.70,163.55 L68.03,160.88 L69.37,157.93 L70.71,154.74 L72.05,151.31 L73.38,147.66 L74.72,143.82 L76.06,139.80 L77.40,135.62 L78.73,131.31 L80.07,126.89 L81.41,122.38 L82.74,117.80 L84.08,113.18 L85.42,108.55 L86.76,103.92 L88.09,99.33 L89.43,94.79 L90.77,90.33 L92.10,85.97 L93.44,81.74 L94.78,77.66 L96.12,73.75 L97.45,70.03 L98.79,66.52 L100.13,63.23 L101.47,60.19 L102.80,57.41 L104.14,54.91 L105.48,52.70 L106.81,50.79 L108.15,49.18 L109.49,47.90 L110.83,46.94 L112.16,46.32 L113.50,46.02 L114.84,46.07 L116.18,46.44 L117.51,47.15 L118.85,48.20 L120.19,49.56 L121.52,51.24 L122.86,53.23 L124.20,55.52 L125.54,58.09 L126.87,60.94 L128.21,64.04 L129.55,67.38 L130.88,70.95 L132.22,74.72 L133.56,78.68 L134.90,82.80 L136.23,87.06 L137.57,91.45 L138.91,95.93 L140.25,100.48 L141.58,105.09 L142.92,109.72 L144.26,114.35 L145.59,118.96 L146.93,123.52 L148.27,128.02 L149.61,132.41 L150.94,136.69 L152.28,140.83 L153.62,144.81 L154.95,148.61 L156.29,152.20 L157.63,155.57 L158.97,158.70 L160.30,161.58 L161.64,164.19 L162.98,166.51 L164.31,168.53 L165.65,170.25 L166.99,171.66 L168.33,172.74 L169.66,173.49 L171.00,173.91 L172.34,173.99 L173.68,173.74 L175.01,173.15 L176.35,172.23 L177.69,170.99 L179.02,169.42 L180.36,167.55 L181.70,165.37 L183.04,162.90 L184.37,160.16 L185.71,157.15 L187.05,153.89 L188.38,150.41 L189.72,146.71 L191.06,142.82 L192.40,138.76 L193.73,134.54 L195.07,130.20 L196.41,125.75 L197.75,121.22 L199.08,116.63 L200.42,112.01 L201.76,107.38 L203.09,102.75 L204.43,98.17 L205.77,93.65 L207.11,89.22 L208.44,84.89 L209.78,80.70 L211.12,76.66 L212.45,72.79 L213.79,69.12 L215.13,65.66 L216.47,62.44 L217.80,59.46 L219.14,56.75 L220.48,54.32 L221.82,52.19 L223.15,50.35 L224.49,48.83 L225.83,47.63 L227.16,46.75 L228.50,46.21 L229.84,46.00 L231.18,46.13 L232.51,46.59 L233.85,47.39 L235.19,48.51 L236.52,49.96 L237.86,51.72 L239.20,53.78 L240.54,56.14 L241.87,58.79 L243.21,61.70 L244.55,64.86 L245.89,68.27 L247.22,71.89 L248.56,75.71 L249.90,79.71 L251.23,83.87 L252.57,88.16 L253.91,92.57 L255.25,97.08 L256.58,101.65 L257.92,106.26 L259.26,110.89 L260.60,115.52 L261.93,120.12 L263.27,124.67 L264.61,129.14 L265.94,133.51 L267.28,137.75 L268.62,141.85 L269.96,145.79 L271.29,149.53 L272.63,153.07 L273.97,156.39 L275.30,159.45 L276.64,162.27 L277.98,164.80 L279.32,167.05 L280.65,169.00 L281.99,170.64 L283.33,171.96 L284.67,172.96 L286.00,173.63 L287.34,173.96 L288.68,173.96 L290.01,173.62 L291.35,172.95 L292.69,171.95 L294.03,170.62 L295.36,168.98 L296.70,167.02\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n</svg>",
+      "placeholder": "Ví dụ: 4",
+      "answer": [
+        "4"
+      ],
+      "numericTolerance": 0.01,
+      "explain": "Từ đồ thị động năng \\(W_d - t\\): chu kì biến thiên của động năng là \\(T' = 0{,}2\\,\\text{s}\\) nên chu kì dao động của vật là \\(T = 2T' = 0{,}4\\,\\text{s} \\Rightarrow \\omega = \\dfrac{2\\pi}{T} = 5\\pi\\,\\text{rad/s} \\Rightarrow \\omega^2 = 25\\pi^2 = 250\\,\\text{rad}^2/\\text{s}^2\\). Cơ năng bằng động năng cực đại: \\(W = \\dfrac{1}{2}m\\omega^2 A^2 = 0{,}08\\,\\text{J} \\Rightarrow A^2 = \\dfrac{2 \\cdot 0{,}08}{0{,}4 \\cdot 250} = 0{,}0016\\,\\text{m}^2 \\Rightarrow A = 0{,}04\\,\\text{m} = 4\\,\\text{cm}\\). <b>Đáp số: 4.</b>"
+    },
+    {
+      "id": "p3_q3",
+      "section": "part3",
+      "type": "fill",
+      "points": 0.25,
+      "prompt": "Trong thí nghiệm Young về giao thoa ánh sáng, hai khe hẹp cách nhau \\(a = 1\\,\\text{mm}\\), khoảng cách từ mặt phẳng chứa hai khe đến màn là \\(D = 2\\,\\text{m}\\). Nguồn sáng phát đồng thời hai bức xạ đơn sắc có bước sóng \\(\\lambda_1 = 0{,}48\\,\\mu\\text{m}\\) và \\(\\lambda_2 = 0{,}64\\,\\mu\\text{m}\\). Trên màn, trong khoảng giữa hai vân sáng liên tiếp có màu giống màu vân sáng trung tâm (không kể hai vân này), có tổng cộng bao nhiêu vân sáng?",
+      "placeholder": "Nhập số nguyên...",
+      "answer": [
+        "5"
+      ],
+      "numericTolerance": 0.01,
+      "explain": "Điều kiện trùng nhau của hai vân sáng: \\(k_1\\lambda_1 = k_2\\lambda_2 \\Rightarrow \\dfrac{k_1}{k_2} = \\dfrac{\\lambda_2}{\\lambda_1} = \\dfrac{0{,}64}{0{,}48} = \\dfrac{4}{3}\\). Vân sáng trùng gần vân trung tâm nhất ứng với \\(k_1 = 4\\) và \\(k_2 = 3\\). Trong khoảng giữa hai vân trùng liên tiếp (không kể hai vân này), có \\(4 - 1 = 3\\) vân sáng của \\(\\lambda_1\\) và \\(3 - 1 = 2\\) vân sáng của \\(\\lambda_2\\). Tổng cộng có \\(3 + 2 = 5\\) vân sáng. <b>Đáp số: 5.</b>"
+    },
+    {
+      "id": "p3_q4",
+      "section": "part3",
+      "type": "fill",
+      "points": 0.25,
+      "prompt": "Một sợi dây đàn hồi dài \\(L = 1{,}4\\,\\text{m}\\) có một đầu cố định, một đầu tự do. Khi kích thích cho dây dao động với tần số \\(f = 50\\,\\text{Hz}\\) thì trên dây xuất hiện sóng dừng với 4 bụng sóng (kể cả đầu tự do). Tốc độ truyền sóng trên dây bằng bao nhiêu m/s?",
+      "placeholder": "Ví dụ: 40",
+      "answer": [
+        "40"
+      ],
+      "numericTolerance": 0.01,
+      "explain": "Dây có một đầu cố định, một đầu tự do và có 4 bụng sóng (kể cả đầu tự do) nên \\(k = 3\\): \\(L = (2k + 1)\\dfrac{\\lambda}{4} = \\dfrac{7\\lambda}{4} \\Rightarrow \\lambda = \\dfrac{4L}{7} = \\dfrac{4 \\cdot 1{,}4}{7} = 0{,}8\\,\\text{m}\\). Tốc độ truyền sóng trên dây: \\(v = \\lambda f = 0{,}8 \\cdot 50 = 40\\,\\text{m/s}\\). <b>Đáp số: 40.</b>"
+    },
+    {
+      "id": "p4_q1",
+      "section": "part4",
+      "type": "essay",
+      "points": 1,
+      "prompt": "Phân biệt sóng ngang và sóng dọc dựa trên cơ chế biến dạng môi trường và liên hệ thực tế:<br><b>a)</b> So sánh sóng ngang và sóng dọc theo các tiêu chí: phương dao động của phần tử môi trường so với phương truyền sóng, môi trường truyền sóng và cơ chế biến dạng. Giải thích vì sao sóng âm truyền được trong không khí nhưng sóng cơ ngang không thể truyền trong không khí.<br><b>b)</b> Trong một trận động đất, tâm chấn đồng thời phát ra sóng dọc P truyền với tốc độ \\(v_P = 8\\,\\text{km/s}\\) và sóng ngang S truyền với tốc độ \\(v_S = 4{,}8\\,\\text{km/s}\\). Một trạm địa chấn ghi nhận sóng P đến trước sóng S một khoảng thời gian \\(\\Delta t = 25\\,\\text{s}\\). Tính khoảng cách từ tâm chấn đến trạm địa chấn.",
+      "placeholder": "Trình bày câu a (bảng/ý so sánh và giải thích) và câu b (công thức và đáp số)...",
+      "explain": "<b>a) Phân biệt sóng ngang và sóng dọc:</b><div class=\"overflow-x-auto my-2\"><table class=\"data-table\"><thead><tr><th>Tiêu chí so sánh</th><th>Sóng ngang</th><th>Sóng dọc</th></tr></thead><tbody><tr><td><b>Phương dao động của phần tử môi trường</b></td><td>Vuông góc với phương truyền sóng.</td><td>Trùng với phương truyền sóng.</td></tr><tr><td><b>Môi trường truyền sóng</b></td><td>Truyền được trong chất rắn và trên bề mặt chất lỏng (sóng điện từ truyền được cả trong chân không).</td><td>Truyền được trong cả ba môi trường: rắn, lỏng và khí.</td></tr><tr><td><b>Cơ chế biến dạng &amp; ví dụ</b></td><td>Biến dạng trượt (lệch lớp). Ví dụ: sóng trên mặt nước, sóng ngang S trong động đất.</td><td>Biến dạng nén – dãn (đổi thể tích). Ví dụ: sóng âm trong không khí, sóng dọc P trong động đất.</td></tr></tbody></table></div><em>Giải thích:</em> Chất khí (và lòng chất lỏng) chỉ có tính đàn hồi về thể tích (chống nén – dãn) chứ không có lực đàn hồi trượt khi các lớp chất khí dịch chuyển song song với nhau, nên sóng cơ ngang không thể truyền trong không khí; ngược lại sóng âm là sóng dọc (lan truyền qua các vùng nén – dãn) nên truyền được trong không khí.<br><b>b)</b> Gọi \\(d\\,(\\text{km})\\) là khoảng cách từ tâm chấn đến trạm địa chấn. Thời gian truyền sóng dọc P và sóng ngang S lần lượt là \\(t_P = \\dfrac{d}{v_P}\\) và \\(t_S = \\dfrac{d}{v_S}\\). Vì \\(v_P > v_S\\) nên \\(\\Delta t = t_S - t_P = d\\left(\\dfrac{1}{v_S} - \\dfrac{1}{v_P}\\right) \\Rightarrow d = \\dfrac{v_P v_S \\Delta t}{v_P - v_S} = \\dfrac{8 \\cdot 4{,}8 \\cdot 25}{8 - 4{,}8} = \\dfrac{960}{3{,}2} = 300\\,\\text{km}.\\)"
+    },
+    {
+      "id": "p4_q2",
+      "section": "part4",
+      "type": "essay",
+      "points": 1,
+      "prompt": "Trong thí nghiệm Young về giao thoa ánh sáng, hai khe hẹp cách nhau \\(a = 1{,}2\\,\\text{mm}\\), khoảng cách từ mặt phẳng chứa hai khe đến màn quan sát là \\(D = 1{,}8\\,\\text{m}\\). Chiếu vào hai khe ánh sáng đơn sắc có bước sóng \\(\\lambda = 0{,}6\\,\\mu\\text{m}\\).<br><b>a)</b> Tính khoảng vân \\(i\\) trên màn quan sát.<br><b>b)</b> Xác định vị trí của vân sáng bậc 3 và vân tối thứ 4 kể từ vân sáng trung tâm.<br><b>c)</b> Tại điểm \\(M\\) trên màn cách vân sáng trung tâm \\(3{,}15\\,\\text{mm}\\) có vân sáng hay vân tối? Bậc (hoặc thứ) mấy?<br><b>d)</b> Thay nguồn sáng đơn sắc bằng nguồn sáng trắng có bước sóng biến thiên liên tục từ \\(\\lambda_{\\min} = 0{,}38\\,\\mu\\text{m}\\) đến \\(\\lambda_{\\max} = 0{,}76\\,\\mu\\text{m}\\). Tại điểm \\(N\\) trên màn cách vân sáng trung tâm \\(x_N = 4{,}5\\,\\text{mm}\\), hãy xác định số bức xạ và bước sóng của tất cả các bức xạ cho vân sáng \\(N\\)? Tính bề rộng vùng chồng lấn giữa quang phổ bậc 2 và quang phổ bậc 3 trên màn?",
+      "placeholder": "Trình bày lần lượt các ý a, b, c, d...",
+      "explain": "<b>a)</b> Khoảng vân: \\(i = \\dfrac{\\lambda D}{a} = \\dfrac{0{,}6 \\cdot 1{,}8}{1{,}2} = 0{,}9\\,\\text{mm}\\).<br><b>b)</b> Vị trí vân sáng bậc 3 (\\(k = \\pm 3\\)): \\(x_{s3} = \\pm 3i = \\pm 2{,}7\\,\\text{mm}\\). Vị trí vân tối thứ 4: \\(x_{t4} = \\pm 3{,}5i = \\pm 3{,}15\\,\\text{mm}\\).<br><b>c)</b> Xét tỉ số \\(\\dfrac{x_M}{i} = \\dfrac{3{,}15}{0{,}9} = 3{,}5 = 3 + 0{,}5\\). Do tỉ số là số bán nguyên nên tại \\(M\\) có <b>vân tối thứ 4</b> kể từ vân sáng trung tâm.<br><b>d)</b> Tại \\(x_N = 4{,}5\\,\\text{mm}\\): vân sáng \\(\\lambda = \\dfrac{3{,}0}{k}\\) (\\(0{,}38 \\le \\lambda \\le 0{,}76 \\Rightarrow k \\in \\{4; 5; 6; 7\\}\\)) gồm <b>4 bức xạ</b>: \\(0{,}75;\\; 0{,}60;\\; 0{,}50;\\; 0{,}429\\,\\mu\\text{m}\\). Vân tối \\(\\lambda = \\dfrac{3{,}0}{k + 0{,}5}\\) (\\(k \\in \\{4; 5; 6; 7\\}\\)) gồm <b>4 bức xạ</b>: \\(0{,}667;\\; 0{,}545;\\; 0{,}462;\\; 0{,}40\\,\\mu\\text{m}\\). Chồng lấn bậc 2–3: bậc 2 từ \\(1{,}14\\) đến \\(2{,}28\\,\\text{mm}\\); bậc 3 từ \\(1{,}71\\) đến \\(3{,}42\\,\\text{mm}\\) \\(\\Rightarrow\\) bề rộng vùng chồng lấn \\(\\Delta x = 2{,}28 - 1{,}71 = 0{,}57\\,\\text{mm}\\)."
+    },
+    {
+      "id": "p4_q3",
+      "section": "part4",
+      "type": "essay",
+      "points": 1,
+      "prompt": "Một sợi dây đàn hồi \\(AB\\) dài \\(L = 90\\,\\text{cm}\\), hai đầu \\(A\\) và \\(B\\) cố định, đang có sóng dừng ổn định. Hình dạng sợi dây tại hai thời điểm có li độ cực đại được biểu diễn như hình vẽ bên.<br><b>a)</b> Từ đồ thị, hãy xác định số nút sóng, số bụng sóng và bước sóng \\(\\lambda\\) trên dây.<br><b>b)</b> Chọn trục toạ độ \\(Ox\\) dọc theo dây, gốc \\(O\\) tại đầu cố định \\(A\\). Biết biên độ của mỗi bụng sóng là \\(A_{\\text{bụng}} = 4\\,\\text{cm}\\) và tần số sóng dừng là \\(f = 12{,}5\\,\\text{Hz}\\). Dựa vào biểu thức đại số \\(A(x) = A_{\\text{bụng}}\\left|\\sin\\left(\\dfrac{2\\pi x}{\\lambda}\\right)\\right|\\), hãy xác định toạ độ \\(x\\) của tất cả các điểm trên đoạn \\(AB\\) có biên độ dao động bằng \\(2\\sqrt{2}\\,\\text{cm}\\). Xét hai điểm \\(M\\) và \\(N\\) có toạ độ lần lượt \\(x_M = 10\\,\\text{cm}\\) và \\(x_N = 40\\,\\text{cm}\\); tính biên độ dao động của mỗi điểm, xác định độ lệch pha giữa chúng và tìm khoảng thời gian ngắn nhất kể từ khi \\(M\\) qua vị trí cân bằng đến khi li độ của \\(N\\) có độ lớn bằng \\(\\sqrt{6}\\,\\text{cm}\\).",
+      "diagramSvg": "<svg viewBox=\"0 0 408 186\" class=\"w-full max-w-[420px] h-auto mx-auto bg-white rounded-lg border border-slate-200 p-1\" role=\"img\" aria-label=\"Hình dạng sóng dừng trên dây AB Câu 25\">\n  <defs>\n    <marker id=\"arr25\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#0f172a\"/>\n    </marker>\n  </defs>\n  <line x1=\"24\" y1=\"86\" x2=\"356\" y2=\"86\" stroke=\"#0f172a\" stroke-width=\"1.3\" marker-end=\"url(#arr25)\"/>\n  <text x=\"362\" y=\"90\" font-size=\"11\" font-style=\"italic\" font-weight=\"600\" fill=\"#0f172a\">x (cm)</text>\n  <path d=\"M32.00,86.00 L33.60,83.49 L35.20,80.98 L36.80,78.49 L38.40,76.02 L40.00,73.58 L41.60,71.17 L43.20,68.80 L44.80,66.48 L46.40,64.21 L48.00,62.00 L49.60,59.86 L51.20,57.79 L52.80,55.79 L54.40,53.88 L56.00,52.06 L57.60,50.33 L59.20,48.70 L60.80,47.17 L62.40,45.74 L64.00,44.43 L65.60,43.23 L67.20,42.15 L68.80,41.19 L70.40,40.35 L72.00,39.64 L73.60,39.05 L75.20,38.59 L76.80,38.26 L78.40,38.07 L80.00,38.00 L81.60,38.07 L83.20,38.26 L84.80,38.59 L86.40,39.05 L88.00,39.64 L89.60,40.35 L91.20,41.19 L92.80,42.15 L94.40,43.23 L96.00,44.43 L97.60,45.74 L99.20,47.17 L100.80,48.70 L102.40,50.33 L104.00,52.06 L105.60,53.88 L107.20,55.79 L108.80,57.79 L110.40,59.86 L112.00,62.00 L113.60,64.21 L115.20,66.48 L116.80,68.80 L118.40,71.17 L120.00,73.58 L121.60,76.02 L123.20,78.49 L124.80,80.98 L126.40,83.49 L128.00,86.00 L129.60,88.51 L131.20,91.02 L132.80,93.51 L134.40,95.98 L136.00,98.42 L137.60,100.83 L139.20,103.20 L140.80,105.52 L142.40,107.79 L144.00,110.00 L145.60,112.14 L147.20,114.21 L148.80,116.21 L150.40,118.12 L152.00,119.94 L153.60,121.67 L155.20,123.30 L156.80,124.83 L158.40,126.26 L160.00,127.57 L161.60,128.77 L163.20,129.85 L164.80,130.81 L166.40,131.65 L168.00,132.36 L169.60,132.95 L171.20,133.41 L172.80,133.74 L174.40,133.93 L176.00,134.00 L177.60,133.93 L179.20,133.74 L180.80,133.41 L182.40,132.95 L184.00,132.36 L185.60,131.65 L187.20,130.81 L188.80,129.85 L190.40,128.77 L192.00,127.57 L193.60,126.26 L195.20,124.83 L196.80,123.30 L198.40,121.67 L200.00,119.94 L201.60,118.12 L203.20,116.21 L204.80,114.21 L206.40,112.14 L208.00,110.00 L209.60,107.79 L211.20,105.52 L212.80,103.20 L214.40,100.83 L216.00,98.42 L217.60,95.98 L219.20,93.51 L220.80,91.02 L222.40,88.51 L224.00,86.00 L225.60,83.49 L227.20,80.98 L228.80,78.49 L230.40,76.02 L232.00,73.58 L233.60,71.17 L235.20,68.80 L236.80,66.48 L238.40,64.21 L240.00,62.00 L241.60,59.86 L243.20,57.79 L244.80,55.79 L246.40,53.88 L248.00,52.06 L249.60,50.33 L251.20,48.70 L252.80,47.17 L254.40,45.74 L256.00,44.43 L257.60,43.23 L259.20,42.15 L260.80,41.19 L262.40,40.35 L264.00,39.64 L265.60,39.05 L267.20,38.59 L268.80,38.26 L270.40,38.07 L272.00,38.00 L273.60,38.07 L275.20,38.26 L276.80,38.59 L278.40,39.05 L280.00,39.64 L281.60,40.35 L283.20,41.19 L284.80,42.15 L286.40,43.23 L288.00,44.43 L289.60,45.74 L291.20,47.17 L292.80,48.70 L294.40,50.33 L296.00,52.06 L297.60,53.88 L299.20,55.79 L300.80,57.79 L302.40,59.86 L304.00,62.00 L305.60,64.21 L307.20,66.48 L308.80,68.80 L310.40,71.17 L312.00,73.58 L313.60,76.02 L315.20,78.49 L316.80,80.98 L318.40,83.49 L320.00,86.00\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2.2\"/>\n  <path d=\"M32.00,86.00 L33.60,88.51 L35.20,91.02 L36.80,93.51 L38.40,95.98 L40.00,98.42 L41.60,100.83 L43.20,103.20 L44.80,105.52 L46.40,107.79 L48.00,110.00 L49.60,112.14 L51.20,114.21 L52.80,116.21 L54.40,118.12 L56.00,119.94 L57.60,121.67 L59.20,123.30 L60.80,124.83 L62.40,126.26 L64.00,127.57 L65.60,128.77 L67.20,129.85 L68.80,130.81 L70.40,131.65 L72.00,132.36 L73.60,132.95 L75.20,133.41 L76.80,133.74 L78.40,133.93 L80.00,134.00 L81.60,133.93 L83.20,133.74 L84.80,133.41 L86.40,132.95 L88.00,132.36 L89.60,131.65 L91.20,130.81 L92.80,129.85 L94.40,128.77 L96.00,127.57 L97.60,126.26 L99.20,124.83 L100.80,123.30 L102.40,121.67 L104.00,119.94 L105.60,118.12 L107.20,116.21 L108.80,114.21 L110.40,112.14 L112.00,110.00 L113.60,107.79 L115.20,105.52 L116.80,103.20 L118.40,100.83 L120.00,98.42 L121.60,95.98 L123.20,93.51 L124.80,91.02 L126.40,88.51 L128.00,86.00 L129.60,83.49 L131.20,80.98 L132.80,78.49 L134.40,76.02 L136.00,73.58 L137.60,71.17 L139.20,68.80 L140.80,66.48 L142.40,64.21 L144.00,62.00 L145.60,59.86 L147.20,57.79 L148.80,55.79 L150.40,53.88 L152.00,52.06 L153.60,50.33 L155.20,48.70 L156.80,47.17 L158.40,45.74 L160.00,44.43 L161.60,43.23 L163.20,42.15 L164.80,41.19 L166.40,40.35 L168.00,39.64 L169.60,39.05 L171.20,38.59 L172.80,38.26 L174.40,38.07 L176.00,38.00 L177.60,38.07 L179.20,38.26 L180.80,38.59 L182.40,39.05 L184.00,39.64 L185.60,40.35 L187.20,41.19 L188.80,42.15 L190.40,43.23 L192.00,44.43 L193.60,45.74 L195.20,47.17 L196.80,48.70 L198.40,50.33 L200.00,52.06 L201.60,53.88 L203.20,55.79 L204.80,57.79 L206.40,59.86 L208.00,62.00 L209.60,64.21 L211.20,66.48 L212.80,68.80 L214.40,71.17 L216.00,73.58 L217.60,76.02 L219.20,78.49 L220.80,80.98 L222.40,83.49 L224.00,86.00 L225.60,88.51 L227.20,91.02 L228.80,93.51 L230.40,95.98 L232.00,98.42 L233.60,100.83 L235.20,103.20 L236.80,105.52 L238.40,107.79 L240.00,110.00 L241.60,112.14 L243.20,114.21 L244.80,116.21 L246.40,118.12 L248.00,119.94 L249.60,121.67 L251.20,123.30 L252.80,124.83 L254.40,126.26 L256.00,127.57 L257.60,128.77 L259.20,129.85 L260.80,130.81 L262.40,131.65 L264.00,132.36 L265.60,132.95 L267.20,133.41 L268.80,133.74 L270.40,133.93 L272.00,134.00 L273.60,133.93 L275.20,133.74 L276.80,133.41 L278.40,132.95 L280.00,132.36 L281.60,131.65 L283.20,130.81 L284.80,129.85 L286.40,128.77 L288.00,127.57 L289.60,126.26 L291.20,124.83 L292.80,123.30 L294.40,121.67 L296.00,119.94 L297.60,118.12 L299.20,116.21 L300.80,114.21 L302.40,112.14 L304.00,110.00 L305.60,107.79 L307.20,105.52 L308.80,103.20 L310.40,100.83 L312.00,98.42 L313.60,95.98 L315.20,93.51 L316.80,91.02 L318.40,88.51 L320.00,86.00\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\"/>\n  <circle cx=\"32.0\" cy=\"86\" r=\"3.5\" fill=\"#0f172a\"/><line x1=\"32.0\" y1=\"30\" x2=\"32.0\" y2=\"142\" stroke=\"#64748b\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><text x=\"32.0\" y=\"156\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">A</text><text x=\"32.0\" y=\"169\" text-anchor=\"middle\" font-size=\"10\" fill=\"#475569\">(0)</text><circle cx=\"128.0\" cy=\"86\" r=\"3.5\" fill=\"#0f172a\"/><text x=\"128.0\" y=\"103\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"600\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\">30</text><circle cx=\"224.0\" cy=\"86\" r=\"3.5\" fill=\"#0f172a\"/><text x=\"224.0\" y=\"103\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"600\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\">60</text><circle cx=\"320.0\" cy=\"86\" r=\"3.5\" fill=\"#0f172a\"/><line x1=\"320.0\" y1=\"30\" x2=\"320.0\" y2=\"142\" stroke=\"#64748b\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><text x=\"320.0\" y=\"156\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">B</text><text x=\"320.0\" y=\"169\" text-anchor=\"middle\" font-size=\"10\" fill=\"#475569\">(90)</text>\n</svg>",
+      "placeholder": "Trình bày lần lượt câu a và các ý trong câu b...",
+      "explain": "<b>a)</b> Quan sát đồ thị trên đoạn \\(AB = 90\\,\\text{cm}\\): dây có 3 bó sóng nên có <b>4 nút sóng</b> và <b>3 bụng sóng</b>. Áp dụng \\(L = 3\\dfrac{\\lambda}{2} \\Rightarrow \\lambda = \\dfrac{2L}{3} = \\dfrac{2 \\cdot 90}{3} = 60\\,\\text{cm}\\).<br><b>b)</b> Với \\(A_{\\text{bụng}} = 4\\,\\text{cm}\\) và \\(\\lambda = 60\\,\\text{cm}\\): \\(A(x) = 4\\left|\\sin\\left(\\dfrac{\\pi x}{30}\\right)\\right|\\;(0 \\le x \\le 90\\,\\text{cm})\\).<br>• <b>Các điểm có biên độ \\(2\\sqrt{2}\\,\\text{cm}\\):</b> \\(4\\left|\\sin\\left(\\dfrac{\\pi x}{30}\\right)\\right| = 2\\sqrt{2} \\Leftrightarrow \\left|\\sin\\left(\\dfrac{\\pi x}{30}\\right)\\right| = \\dfrac{\\sqrt{2}}{2} \\Leftrightarrow \\dfrac{\\pi x}{30} = \\dfrac{\\pi}{4} + k\\dfrac{\\pi}{2} \\Leftrightarrow x = 7{,}5 + 15k\\,(\\text{cm})\\). Với \\(k \\in \\{0; 1; 2; 3; 4; 5\\}\\), có 6 điểm: \\(x = 7{,}5;\\; 22{,}5;\\; 37{,}5;\\; 52{,}5;\\; 67{,}5;\\; 82{,}5\\,\\text{cm}\\).<br>• <b>Biên độ và độ lệch pha của M và N:</b> \\(A_M = 4\\left|\\sin\\left(\\dfrac{\\pi \\cdot 10}{30}\\right)\\right| = 2\\sqrt{3}\\,\\text{cm}\\); \\(A_N = 4\\left|\\sin\\left(\\dfrac{\\pi \\cdot 40}{30}\\right)\\right| = 2\\sqrt{3}\\,\\text{cm}\\). Vì \\(M \\in (0; 30)\\,\\text{cm}\\) (bó thứ 1) và \\(N \\in (30; 60)\\,\\text{cm}\\) (bó thứ 2) là hai bó sóng liên tiếp nhau nên \\(M\\) và \\(N\\) dao động <b>ngược pha</b> (\\(\\Delta\\varphi = \\pi\\)).<br>• <b>Thời gian ngắn nhất:</b> Chu kì \\(T = \\dfrac{1}{f} = \\dfrac{1}{12{,}5} = 0{,}08\\,\\text{s}\\). Khi \\(M\\) qua VTCB thì do ngược pha nên \\(N\\) cũng đang qua VTCB (\\(u_N = 0\\)). Để \\(|u_N| = \\sqrt{6}\\,\\text{cm} = \\dfrac{A_N\\sqrt{2}}{2}\\), góc quét ngắn nhất trên vòng tròn lượng giác là \\(\\Delta\\varphi = \\dfrac{\\pi}{4} \\Rightarrow \\Delta t = \\dfrac{T}{8} = \\dfrac{0{,}08}{8} = 0{,}01\\,\\text{s}\\)."
+    }
+  ]
+}
