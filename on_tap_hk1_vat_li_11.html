@@ -12,8 +12,8 @@
   <script>
     window.MathJax = {
       tex: {
-        inlineMath: [['\\(', '\\)']],
-        displayMath: [['\\[', '\\]']],
+        inlineMath: [['\\(', '\\)'], ['$', '$']],
+        displayMath: [['\\[', '\\]'], ['$$', '$$']],
         processEscapes: true
       },
       options: {
@@ -1926,7 +1926,14 @@
             <figcaption class="text-[11px] text-slate-500 mt-1 italic">Hình minh hoạ — Câu ${globalIndex + 1}</figcaption>
           </figure>
         `
-        : "";
+        : (q.image
+          ? `
+            <figure class="my-3.5 flex flex-col items-center">
+              <img src="${esc(q.image)}" alt="Hình minh hoạ Câu ${globalIndex + 1}" class="max-w-full max-h-80 h-auto rounded-lg border border-slate-200 bg-white p-1" />
+              <figcaption class="text-[11px] text-slate-500 mt-1 italic">Hình minh hoạ — Câu ${globalIndex + 1}</figcaption>
+            </figure>
+          `
+          : "");
 
       let bodyHtml = "";
 
@@ -2904,6 +2911,110 @@ Lời giải: Sóng ngang có phương dao động vuông góc phương truyền
       return parsed;
     }
 
+    function normalizeImportedExamJson(data, fallbackTitle) {
+      if (!data || typeof data !== "object") return data;
+      // Already flat format with questions[]
+      if (Array.isArray(data.questions) && data.questions.length > 0) {
+        return data;
+      }
+      // Nested format: { metadata: {...}, sections: [{ id, type, title, questions: [...] }] }
+      if (Array.isArray(data.sections) && data.sections.some((s) => Array.isArray(s.questions))) {
+        const meta = data.metadata || {};
+        const titleParts = [meta.exam_number, meta.title, meta.exam_code ? `(Mã đề ${meta.exam_code})` : ""].filter(Boolean);
+        const title = titleParts.join(" — ") || fallbackTitle || "Đề kiểm tra Vật lí";
+        const durationMinutes = Number(meta.duration_minutes || meta.durationMinutes || data.durationMinutes || 45);
+        const outSections = [];
+        const outQuestions = [];
+
+        data.sections.forEach((sec, sIdx) => {
+          const secId = String(sec.id || `part${sIdx + 1}`);
+          const secName = sec.title || sec.name || `Phần ${sIdx + 1}`;
+          const secShort = `Phần ${["I", "II", "III", "IV", "V"][sIdx] || (sIdx + 1)}`;
+          outSections.push({ id: secId, name: secName, short: secShort });
+
+          const rawType = String(sec.type || "").toLowerCase();
+          const defaultPts = Number(sec.points_per_question || (rawType === "mcq" || rawType === "short_answer" ? 0.25 : 1));
+          const qs = Array.isArray(sec.questions) ? sec.questions : [];
+
+          qs.forEach((rq, qIdx) => {
+            const qTypeRaw = String(rq.type || rawType).toLowerCase();
+            let qType = "mcq";
+            if (qTypeRaw === "true_false" || qTypeRaw === "tf" || Array.isArray(rq.statements)) qType = "tf";
+            else if (qTypeRaw === "short_answer" || qTypeRaw === "fill") qType = "fill";
+            else if (qTypeRaw === "essay" || Array.isArray(rq.sub_questions)) qType = "essay";
+
+            let prompt = String(rq.prompt || rq.question || "").trim();
+            let explain = String(rq.explain || rq.explanation || "").trim();
+            const qObj = {
+              id: `${secId}_q${rq.id ?? (qIdx + 1)}`,
+              section: secId,
+              type: qType,
+              points: Number(rq.points || defaultPts || 1),
+              prompt,
+              explain
+            };
+            if (rq.image) qObj.image = rq.image;
+            if (rq.diagramSvg) qObj.diagramSvg = rq.diagramSvg;
+            if (rq.passage) qObj.passage = rq.passage;
+            if (rq.passageTitle) qObj.passageTitle = rq.passageTitle;
+
+            if (qType === "mcq") {
+              if (Array.isArray(rq.options)) {
+                qObj.options = rq.options;
+              } else if (rq.options && typeof rq.options === "object") {
+                const keys = Object.keys(rq.options).sort();
+                qObj.options = keys.map((k) => rq.options[k]);
+              } else {
+                qObj.options = [];
+              }
+              if (typeof rq.answer === "number") {
+                qObj.answer = rq.answer;
+              } else if (typeof rq.answer === "string") {
+                const idx = rq.answer.trim().toUpperCase().charCodeAt(0) - 65;
+                qObj.answer = idx >= 0 ? idx : 0;
+              } else {
+                qObj.answer = 0;
+              }
+            } else if (qType === "tf") {
+              qObj.statements = (rq.statements || []).map((st) => ({
+                text: String(st.text || ""),
+                answer: Boolean(st.answer)
+              }));
+            } else if (qType === "fill") {
+              const ansList = [];
+              if (rq.answer !== undefined && rq.answer !== null && String(rq.answer).trim() !== "") ansList.push(String(rq.answer).trim());
+              if (rq.answer_numeric !== undefined && rq.answer_numeric !== null) {
+                const nStr = String(rq.answer_numeric);
+                if (!ansList.includes(nStr)) ansList.push(nStr);
+              }
+              qObj.answer = ansList.length ? ansList : [""];
+              qObj.numericTolerance = typeof rq.numericTolerance === "number" ? rq.numericTolerance : 0.01;
+              qObj.placeholder = rq.unit ? `Nhập đáp số (đơn vị: ${rq.unit})...` : "Nhập đáp số...";
+            } else if (qType === "essay") {
+              if (Array.isArray(rq.sub_questions) && rq.sub_questions.length > 0) {
+                const subPrompt = rq.sub_questions.map((sq) => {
+                  const ptsTxt = sq.points ? ` <em>(${sq.points}đ)</em>` : "";
+                  return `<div class="mt-1.5"><b>${esc(sq.label || "")})</b> ${sq.text || ""}${ptsTxt}</div>`;
+                }).join("");
+                qObj.prompt = prompt + subPrompt;
+                const subExplain = rq.sub_questions.map((sq) => {
+                  const steps = Array.isArray(sq.solution_steps) ? sq.solution_steps.map((st) => `<div class="ml-3">• ${st}</div>`).join("") : "";
+                  const stTitle = sq.solution_title ? ` — ${sq.solution_title}` : "";
+                  return `<div class="mt-2"><b>Ý ${esc(sq.label || "")}${stTitle}:</b>${steps}</div>`;
+                }).join("");
+                qObj.explain = (explain ? explain + "<br>" : "") + subExplain;
+              }
+              qObj.placeholder = "Trình bày tóm tắt, công thức áp dụng và đáp số cho từng ý...";
+            }
+            outQuestions.push(qObj);
+          });
+        });
+
+        return { title, durationMinutes, sections: outSections, questions: outQuestions };
+      }
+      return data;
+    }
+
     function validateExamJson(data) {
       if (!data || typeof data !== "object") return "Dữ liệu JSON phải là một đối tượng (object).";
       if (!Array.isArray(data.questions) || data.questions.length === 0) return "Thiếu mảng 'questions' hoặc mảng rỗng.";
@@ -3039,7 +3150,8 @@ Lời giải: Sóng ngang có phương dao động vuông góc phương truyền
       const text = await resp.text();
       const trimmed = text.trim();
       if (trimmed.startsWith("{") || rawUrl.toLowerCase().endsWith(".json")) {
-        const parsed = JSON.parse(text);
+        const rawParsed = JSON.parse(text);
+        const parsed = normalizeImportedExamJson(rawParsed, fallbackName);
         const err = validateExamJson(parsed);
         if (err) throw new Error(err);
         if (!parsed.title) parsed.title = fallbackName || "Đề Vật lí";
@@ -3264,7 +3376,8 @@ Lời giải: Sóng ngang có phương dao động vuông góc phương truyền
     els.applyImportBtn.addEventListener("click", () => {
       if (!state.isAdminSession) return;
       try {
-        const parsed = JSON.parse(els.importTextarea.value);
+        const rawParsed = JSON.parse(els.importTextarea.value);
+        const parsed = normalizeImportedExamJson(rawParsed, "Đề Vật lí tùy chỉnh");
         const err = validateExamJson(parsed);
         if (err) { els.importError.textContent = err; els.importError.classList.remove("hidden"); return; }
         if (els.jsonAppendMode.checked) {
