@@ -1,0 +1,23 @@
+Tiêu đề: Đề kiểm tra 15 phút (Mẫu) — VL11
+Thời gian: 15
+
+Câu 1 [Phần I]: Đơn vị của công suất trong hệ SI là gì?
+A. Jun (J).
+*B. Oát (W).
+C. Newton (N).
+D. Pascal (Pa).
+Lời giải: Công suất P = A / t có đơn vị là Oát (W).
+
+Câu 2 [Phần II]: Xét quá trình biến đổi vật lí mẫu sau:
+a) Mệnh đề a là đúng. (Đúng)
+b) Mệnh đề b là đúng. (Đúng)
+c) Mệnh đề c là sai. (Sai)
+d) Mệnh đề d là đúng. (Đúng)
+Lời giải: Giải thích chi tiết cho 4 ý a, b, c, d.
+
+Câu 3 [Phần III]: Nhập đáp số bằng số (hệ thống tự chấm nhận cả dấu phẩy và dấu chấm): 2 + 3 bằng bao nhiêu?
+Đáp án: 5
+Lời giải: 2 + 3 = 5.
+
+Câu 4 [Phần IV]: Trình bày ngắn gọn định nghĩa và công thức của bài toán tự luận mẫu.
+Lời giải: Học sinh trình bày đầy đủ công thức, thay số và đơn vị.
