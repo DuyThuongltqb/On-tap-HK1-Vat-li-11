@@ -249,6 +249,25 @@
         <button id="closeAdminModalBtn" type="button" class="text-teal-100 hover:text-white text-lg font-bold px-2">✕</button>
       </div>
       <div class="p-4 sm:p-5 overflow-y-auto space-y-5 flex-1 text-xs">
+        <!-- Exam Management & Import (Teacher Only) -->
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="font-bold text-slate-900 uppercase tracking-wide">Quản lý &amp; Nạp đề thi</div>
+            <span id="adminCurrentExamInfo" class="text-[11px] font-semibold text-[#0f766e]"></span>
+          </div>
+          <p class="text-slate-600 leading-relaxed">
+            Nạp đề mới từ văn bản Word / tệp <code>.txt</code> / <code>.json</code> hoặc lưu nhiều đề vào kho. Sau khi nạp đề mới, bấm <b>Xuất file HTML độc lập</b> để gửi học sinh hoặc cập nhật lên GitHub.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <button id="adminOpenImportBtn" type="button" class="px-3.5 py-2 rounded-lg brand-btn-primary font-bold inline-flex items-center gap-1.5 shadow-xs">
+              📥 Nạp đề mới (Văn bản / JSON)
+            </button>
+            <button id="adminExportHtmlBtn" type="button" class="px-3.5 py-2 rounded-lg font-bold border border-teal-300 bg-teal-50 text-teal-800 hover:bg-teal-100 inline-flex items-center gap-1.5">
+              📦 Xuất file HTML độc lập
+            </button>
+          </div>
+        </div>
+
         <!-- Google Drive Webhook Config -->
         <div class="p-3.5 rounded-xl bg-teal-50/70 border border-teal-200 space-y-2.5">
           <div class="font-bold text-[#0f766e] uppercase tracking-wide">Kết nối Google Drive (Google Apps Script Web App)</div>
@@ -274,6 +293,98 @@
       <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs">
         <span class="text-slate-500">Chế độ giáo viên: được phép chuyển tab &amp; xem lời giải.</span>
         <button id="doneAdminModalBtn" type="button" class="px-4 py-1.5 rounded-lg font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Teacher-Only Import & Exam Library Modal (PIN gated via Admin Panel) -->
+  <div id="importModal" class="no-print fixed inset-0 z-50 hidden bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="importModalTitle">
+    <div class="bg-white rounded-2xl max-w-3xl w-full shadow-2xl border border-slate-200 p-4 sm:p-5 space-y-4 max-h-[92vh] flex flex-col">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <h3 id="importModalTitle" class="text-base sm:text-lg font-bold text-slate-900">Nạp đề thi &amp; Quản lý kho đề (Giáo viên)</h3>
+          <p class="text-xs text-slate-600">Dán đề từ Word/văn bản thuần, tải tệp JSON, hoặc mở đề trong kho đã lưu.</p>
+        </div>
+        <button id="closeImportBtn" type="button" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 font-bold" aria-label="Đóng">✕</button>
+      </div>
+
+      <div class="flex items-center gap-1 border-b border-slate-200 overflow-x-auto">
+        <button type="button" data-import-tab="text" class="import-tab-btn px-3 py-2 text-xs sm:text-sm font-semibold border-b-2 border-[#0f766e] text-[#0f766e] whitespace-nowrap">1. Nạp nhanh văn bản</button>
+        <button type="button" data-import-tab="json" class="import-tab-btn px-3 py-2 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap">2. Nạp từ JSON</button>
+        <button type="button" data-import-tab="library" class="import-tab-btn px-3 py-2 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap">3. Kho đề đã lưu</button>
+      </div>
+
+      <!-- Tab 1: Quick Text Parser -->
+      <div id="importPanelText" class="flex-1 overflow-y-auto space-y-3 min-h-0">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-medium text-slate-600 mb-1" for="textExamTitle">Tên đề thi</label>
+            <input id="textExamTitle" type="text" placeholder="Ví dụ: Kiểm tra giữa kỳ 2 — Vật lí 11" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0f766e]" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1" for="textExamDuration">Thời gian (phút)</label>
+            <input id="textExamDuration" type="number" min="1" max="300" value="60" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0f766e]" />
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <label class="inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-800 border border-slate-300 hover:bg-slate-200 cursor-pointer">
+            Chọn tệp .txt / .md
+            <input id="textFileInput" type="file" accept=".txt,.md,text/plain,text/markdown" class="hidden" />
+          </label>
+          <button id="fillSampleTextBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white text-[#0f766e] border border-teal-200 hover:bg-teal-50">Dán mẫu định dạng</button>
+          <button id="previewTextParseBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white text-slate-700 border border-slate-300 hover:bg-slate-50">Phân tích xem trước</button>
+        </div>
+        <textarea id="textImportArea" rows="8" placeholder="Dán câu hỏi theo mẫu:&#10;Câu 1 [Phần I]: Nội dung câu hỏi?&#10;A. Đáp án A&#10;*B. Đáp án B (đúng)&#10;C. Đáp án C&#10;D. Đáp án D&#10;Lời giải: ..." class="w-full font-mono text-xs p-3 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0f766e]"></textarea>
+        <div id="textParsePreview" class="hidden p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-700 space-y-1"></div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <label class="inline-flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+            <input id="textAppendMode" type="checkbox" class="accent-[#0f766e]" />
+            <span>Thêm nối tiếp vào đề hiện tại</span>
+          </label>
+          <button id="applyTextImportBtn" type="button" class="px-4 py-2 rounded-lg text-sm font-bold brand-btn-primary">Nạp câu hỏi</button>
+        </div>
+      </div>
+
+      <!-- Tab 2: JSON Import -->
+      <div id="importPanelJson" class="hidden flex-1 overflow-y-auto space-y-3 min-h-0">
+        <div id="jsonDropZone" class="p-3 rounded-lg border-2 border-dashed border-slate-300 bg-slate-50 text-center text-xs text-slate-600 transition-colors">
+          Kéo thả tệp <strong>.json</strong> vào đây hoặc
+          <label class="ml-1 inline-flex items-center px-2.5 py-1 rounded-md font-semibold bg-white text-slate-800 border border-slate-300 hover:bg-slate-100 cursor-pointer">
+            chọn tệp .json
+            <input id="importFileInput" type="file" accept=".json,application/json" class="hidden" />
+          </label>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="downloadTemplateBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white text-slate-700 border border-slate-300 hover:bg-slate-50">Tải đề JSON mẫu</button>
+          <button id="exportCurrentJsonBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white text-emerald-700 border border-emerald-200 hover:bg-emerald-50">Xuất đề hiện tại (.json)</button>
+          <button id="restoreDefaultBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white text-blue-700 border border-blue-200 hover:bg-blue-50">Khôi phục đề mặc định</button>
+        </div>
+        <textarea id="importTextarea" rows="8" placeholder='{"title": "Đề Vật lí", "durationMinutes": 45, "questions": [ ... ]}' class="w-full font-mono text-xs p-3 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0f766e]"></textarea>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <label class="inline-flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+            <input id="jsonAppendMode" type="checkbox" class="accent-[#0f766e]" />
+            <span>Chỉ gộp thêm câu hỏi vào đề hiện tại</span>
+          </label>
+          <button id="applyImportBtn" type="button" class="px-4 py-2 rounded-lg text-sm font-bold brand-btn-primary">Áp dụng JSON</button>
+        </div>
+      </div>
+
+      <!-- Tab 3: Saved Exam Library -->
+      <div id="importPanelLibrary" class="hidden flex-1 overflow-y-auto space-y-3 min-h-0">
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="saveLibraryName" type="text" placeholder="Đặt tên để lưu đề hiện tại vào kho..." class="flex-1 px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0f766e]" />
+          <button id="saveToLibraryBtn" type="button" class="px-4 py-2 rounded-lg text-sm font-bold brand-btn-primary whitespace-nowrap">Lưu vào kho</button>
+        </div>
+        <div id="libraryList" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+      </div>
+
+      <p id="importError" class="hidden text-xs font-medium text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2"></p>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+        <button id="importExportHtmlBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-bold border border-teal-300 bg-teal-50 text-teal-800 hover:bg-teal-100">
+          📦 Xuất file HTML độc lập cho đề đang mở
+        </button>
+        <button id="cancelImportBtn" type="button" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-medium border border-slate-300 text-slate-700 hover:bg-slate-50">Đóng</button>
       </div>
     </div>
   </div>
@@ -552,8 +663,13 @@
 
     const STORAGE_KEY = "exam_state_" + APP_CONFIG.examId + "_v2";
     const ATTEMPTS_KEY = "exam_attempts_" + APP_CONFIG.examId + "_v2";
+    const LIBRARY_KEY = "exam_library_" + APP_CONFIG.examId + "_v2";
     const WEBHOOK_LOCAL_KEY = "exam_drive_webhook_override_v2";
 
+    // Capture pristine HTML before renderAll() so Teacher can export a clean standalone HTML file for newly imported exams
+    const INITIAL_PRISTINE_HTML = "<!doctype html>\n" + document.documentElement.outerHTML;
+
+    /* EXAM_DATA_BEGIN */
     const DEFAULT_EXAM = Object.freeze({
   "title": "Đề ôn tập Cuối học kỳ 1 (2026–2027) — Môn Vật lí 11",
   "durationMinutes": 60,
@@ -960,6 +1076,7 @@
     }
   ]
 });
+    /* EXAM_DATA_END */
 
     const ESSAY_SYMBOLS = ["ω", "φ", "Δ", "λ", "π", "μ", "√", "±", "≤", "≥", "≈", "×", "÷", "→", "²", "³", "₁", "₂"];
 
@@ -1119,6 +1236,37 @@
       adminWebhookStatus: document.getElementById("adminWebhookStatus"),
       adminAttemptCount: document.getElementById("adminAttemptCount"),
       adminAttemptList: document.getElementById("adminAttemptList"),
+      adminCurrentExamInfo: document.getElementById("adminCurrentExamInfo"),
+      adminOpenImportBtn: document.getElementById("adminOpenImportBtn"),
+      adminExportHtmlBtn: document.getElementById("adminExportHtmlBtn"),
+      importModal: document.getElementById("importModal"),
+      closeImportBtn: document.getElementById("closeImportBtn"),
+      cancelImportBtn: document.getElementById("cancelImportBtn"),
+      importExportHtmlBtn: document.getElementById("importExportHtmlBtn"),
+      importPanelText: document.getElementById("importPanelText"),
+      importPanelJson: document.getElementById("importPanelJson"),
+      importPanelLibrary: document.getElementById("importPanelLibrary"),
+      textExamTitle: document.getElementById("textExamTitle"),
+      textExamDuration: document.getElementById("textExamDuration"),
+      textFileInput: document.getElementById("textFileInput"),
+      fillSampleTextBtn: document.getElementById("fillSampleTextBtn"),
+      previewTextParseBtn: document.getElementById("previewTextParseBtn"),
+      textImportArea: document.getElementById("textImportArea"),
+      textParsePreview: document.getElementById("textParsePreview"),
+      textAppendMode: document.getElementById("textAppendMode"),
+      applyTextImportBtn: document.getElementById("applyTextImportBtn"),
+      jsonDropZone: document.getElementById("jsonDropZone"),
+      importFileInput: document.getElementById("importFileInput"),
+      downloadTemplateBtn: document.getElementById("downloadTemplateBtn"),
+      exportCurrentJsonBtn: document.getElementById("exportCurrentJsonBtn"),
+      restoreDefaultBtn: document.getElementById("restoreDefaultBtn"),
+      importTextarea: document.getElementById("importTextarea"),
+      jsonAppendMode: document.getElementById("jsonAppendMode"),
+      applyImportBtn: document.getElementById("applyImportBtn"),
+      saveLibraryName: document.getElementById("saveLibraryName"),
+      saveToLibraryBtn: document.getElementById("saveToLibraryBtn"),
+      libraryList: document.getElementById("libraryList"),
+      importError: document.getElementById("importError"),
       resultBanner: document.getElementById("resultBanner"),
       resultHeadline: document.getElementById("resultHeadline"),
       resultSubline: document.getElementById("resultSubline"),
@@ -1202,7 +1350,7 @@
 
     function saveState() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({ state }));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ exam, state }));
         if (els.saveStatus) els.saveStatus.textContent = "• Đã lưu tạm";
       } catch (e) {}
     }
@@ -1212,6 +1360,9 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return;
         const parsed = JSON.parse(raw);
+        if (parsed && parsed.exam && Array.isArray(parsed.exam.questions) && parsed.exam.questions.length > 0) {
+          exam = parsed.exam;
+        }
         if (parsed && parsed.state) {
           state = Object.assign(createInitialState(exam), parsed.state);
           if (state.currentIndex >= exam.questions.length) state.currentIndex = 0;
@@ -2160,7 +2311,8 @@
         !els.warningModal.classList.contains("hidden") ||
         !els.kickedModal.classList.contains("hidden") ||
         !els.pinModal.classList.contains("hidden") ||
-        !els.adminModal.classList.contains("hidden")
+        !els.adminModal.classList.contains("hidden") ||
+        !els.importModal.classList.contains("hidden")
       );
     }
 
@@ -2471,6 +2623,9 @@
     els.openAdminPanelFromResultBtn.addEventListener("click", () => requireTeacherPin("openAdminModal"));
 
     function renderAdminModal() {
+      if (els.adminCurrentExamInfo) {
+        els.adminCurrentExamInfo.textContent = `${exam.questions.length} câu • ${exam.durationMinutes} phút`;
+      }
       const curUrl = getDriveWebhookUrl();
       els.adminWebhookInput.value = curUrl;
       els.adminWebhookStatus.textContent = APP_CONFIG.driveWebhookUrl
@@ -2559,6 +2714,413 @@
       if (!state.isAdminSession) return;
       const ok = await sendSubmissionToGoogleDrive(true);
       if (ok) showToast("✅ Đã cập nhật điểm tự luận lên Google Drive!");
+    });
+
+    // =====================================================================
+    // TEACHER-ONLY EXAM IMPORT, LIBRARY & STANDALONE HTML EXPORT
+    // =====================================================================
+    const SAMPLE_IMPORT_TEXT = `Câu 1 [Phần I]: Đơn vị đo công suất trong hệ SI là gì?
+A. Jun (J).
+*B. Oát (W).
+C. Newton (N).
+D. Pascal (Pa).
+Lời giải: Công suất P = A / t có đơn vị là Oát (W).
+
+Câu 2 [Phần II]: Xét dao động điều hoà x = 4cos(2πt) (cm, s):
+a) Biên độ dao động là 4 cm. (Đúng)
+b) Chu kì dao động là 1 s. (Đúng)
+c) Tần số góc là 4π rad/s. (Sai)
+d) Tốc độ cực đại là 8π cm/s. (Đúng)
+Lời giải: A = 4 cm, ω = 2π rad/s, T = 1 s, vmax = 8π cm/s.
+
+Câu 3 [Phần III]: Sóng cơ tần số f = 25 Hz, tốc độ truyền v = 1,5 m/s có bước sóng bằng bao nhiêu cm?
+Đáp án: 6
+Lời giải: λ = v / f = 1,5 / 25 = 0,06 m = 6 cm.
+
+Câu 4 [Phần IV]: Nêu định nghĩa sóng ngang và sóng dọc. Cho ví dụ minh hoạ.
+Lời giải: Sóng ngang có phương dao động vuông góc phương truyền sóng; sóng dọc có phương dao động trùng phương truyền sóng.`;
+
+    function mapSectionLabel(raw) {
+      const s = String(raw || "").toLowerCase().trim();
+      if (!s) return "part1";
+      if (s.includes("iv") || s.includes("4") || s.includes("tự luận") || s.includes("essay")) return "part4";
+      if (s.includes("iii") || s.includes("3") || s.includes("ngắn") || s.includes("fill")) return "part3";
+      if (s.includes("ii") || s.includes("2") || s.includes("đúng") || s.includes("sai") || s.includes("tf")) return "part2";
+      if (s.includes("i") || s.includes("1") || s.includes("trắc nghiệm") || s.includes("mcq")) return "part1";
+      return s.replace(/\s+/g, "_");
+    }
+
+    function ensureSectionsForExam(examObj) {
+      const known = new Map((examObj.sections || []).map((s) => [s.id, s]));
+      const defaults = {
+        part1: { id: "part1", name: "Phần I: Trắc nghiệm nhiều phương án lựa chọn", short: "Phần I" },
+        part2: { id: "part2", name: "Phần II: Câu trắc nghiệm đúng sai", short: "Phần II" },
+        part3: { id: "part3", name: "Phần III: Câu trắc nghiệm trả lời ngắn", short: "Phần III" },
+        part4: { id: "part4", name: "Phần IV: Tự luận", short: "Phần IV" }
+      };
+      examObj.questions.forEach((q) => {
+        if (!q.section) q.section = "part1";
+        if (!known.has(q.section)) {
+          known.set(q.section, defaults[q.section] || { id: q.section, name: q.section, short: q.section });
+        }
+      });
+      examObj.sections = [...known.values()];
+    }
+
+    function parseQuickTextQuestions(rawText, idPrefix) {
+      const normalized = String(rawText || "").replace(/\r\n/g, "\n").trim();
+      if (!normalized) return [];
+      const blocks = normalized
+        .split(/(?=^(?:Câu|Bài)\s+\d+\s*(?:\[[^\]]*\])?\s*[:.\-])/gim)
+        .map((b) => b.trim())
+        .filter((b) => /^(?:Câu|Bài)\s+\d+/i.test(b));
+
+      const parsed = [];
+      blocks.forEach((block, idx) => {
+        const lines = block.split("\n").map((l) => l.trim()).filter(Boolean);
+        if (!lines.length) return;
+        const headerMatch = lines[0].match(/^(?:Câu|Bài)\s+\d+\s*(?:\[([^\]]+)\])?\s*[:.\-]?\s*(.*)$/i);
+        const rawSec = headerMatch && headerMatch[1] ? headerMatch[1] : "";
+        const sectionId = mapSectionLabel(rawSec);
+        const promptLines = [];
+        if (headerMatch && headerMatch[2]) promptLines.push(headerMatch[2].trim());
+
+        const options = [];
+        const markedCorrect = [];
+        const statements = [];
+        let answerRaw = "";
+        let explainLines = [];
+        let mode = "prompt";
+
+        for (let i = 1; i < lines.length; i++) {
+          const line = lines[i];
+          const expMatch = line.match(/^(?:Lời giải|Giải thích|HD)\s*[:.\-]\s*(.*)$/i);
+          if (expMatch) { mode = "explain"; if (expMatch[1]) explainLines.push(expMatch[1].trim()); continue; }
+          if (mode === "explain") { explainLines.push(line); continue; }
+          const ansMatch = line.match(/^(?:Đáp án|ĐA|Answer)\s*[:.\-]\s*(.*)$/i);
+          if (ansMatch) { answerRaw = ansMatch[1].trim(); mode = "after"; continue; }
+          const tfMatch = line.match(/^([a-dA-D])\)\s*(.+)$/);
+          if (tfMatch) {
+            let stText = tfMatch[2].trim();
+            let stAns = null;
+            if (/\(\s*(đúng|đ|true)\s*\)\s*$/i.test(stText)) { stAns = true; stText = stText.replace(/\(\s*(đúng|đ|true)\s*\)\s*$/i, "").trim(); }
+            else if (/\(\s*(sai|s|false)\s*\)\s*$/i.test(stText)) { stAns = false; stText = stText.replace(/\(\s*(sai|s|false)\s*\)\s*$/i, "").trim(); }
+            statements.push({ text: stText, answer: stAns });
+            mode = "tf";
+            continue;
+          }
+          const opMatch = line.match(/^(\*?)\s*([A-F])[.)]\s*(.+)$/);
+          if (opMatch) {
+            if (opMatch[1] === "*") markedCorrect.push(options.length);
+            options.push(opMatch[3].trim());
+            mode = "option";
+            continue;
+          }
+          if (mode === "prompt") promptLines.push(line);
+        }
+
+        const prompt = promptLines.join(" ").trim();
+        const explain = explainLines.join(" ").trim();
+        if (!prompt) return;
+
+        const qObj = { id: `${idPrefix}_${Date.now()}_${idx + 1}`, section: sectionId, points: 0.25, prompt, explain };
+        if (statements.length >= 2) {
+          qObj.type = "tf";
+          qObj.points = 1;
+          if (answerRaw) {
+            const tokens = answerRaw.split(/[\s,;\-|\/]+/).filter(Boolean);
+            tokens.forEach((tok, sIdx) => {
+              if (statements[sIdx] && statements[sIdx].answer === null) {
+                if (/^(đúng|đ|true|t|1)$/i.test(tok)) statements[sIdx].answer = true;
+                else if (/^(sai|s|false|f|0)$/i.test(tok)) statements[sIdx].answer = false;
+              }
+            });
+          }
+          qObj.statements = statements.map((st) => ({ text: st.text, answer: Boolean(st.answer) }));
+        } else if (options.length >= 2) {
+          let ansIndices = [...markedCorrect];
+          if (ansIndices.length === 0 && answerRaw) {
+            const letters = answerRaw.toUpperCase().match(/[A-F]/g) || [];
+            ansIndices = [...new Set(letters.map((ch) => ch.charCodeAt(0) - 65).filter((n) => n >= 0 && n < options.length))];
+          }
+          qObj.type = "mcq";
+          qObj.options = options;
+          qObj.answer = ansIndices.length >= 1 ? ansIndices[0] : 0;
+        } else if (sectionId === "part4" || (!answerRaw && /tự luận|essay/i.test(rawSec))) {
+          qObj.type = "essay";
+          qObj.points = 1;
+          qObj.placeholder = "Trình bày tóm tắt, công thức áp dụng và đáp số...";
+        } else {
+          qObj.type = "fill";
+          qObj.placeholder = "Nhập đáp số...";
+          qObj.answer = answerRaw ? answerRaw.split(/\s*(?:hoặc|\|)\s*/i).map((s) => s.trim()).filter(Boolean) : [""];
+          qObj.numericTolerance = 0.01;
+        }
+        parsed.push(qObj);
+      });
+      return parsed;
+    }
+
+    function validateExamJson(data) {
+      if (!data || typeof data !== "object") return "Dữ liệu JSON phải là một đối tượng (object).";
+      if (!Array.isArray(data.questions) || data.questions.length === 0) return "Thiếu mảng 'questions' hoặc mảng rỗng.";
+      const allowed = new Set(["mcq", "tf", "fill", "essay"]);
+      for (let i = 0; i < data.questions.length; i++) {
+        const q = data.questions[i];
+        if (!q.id || !q.prompt || !allowed.has(q.type)) return `Câu thứ ${i + 1} thiếu 'id', 'prompt' hoặc 'type' không hợp lệ (mcq/tf/fill/essay).`;
+        if (q.type === "mcq" && !Array.isArray(q.options)) return `Câu thứ ${i + 1} (mcq) cần có mảng 'options'.`;
+        if (q.type === "tf" && !Array.isArray(q.statements)) return `Câu thứ ${i + 1} (tf) cần có mảng 'statements'.`;
+      }
+      return null;
+    }
+
+    function setImportTab(tab) {
+      document.querySelectorAll(".import-tab-btn").forEach((btn) => {
+        const active = btn.dataset.importTab === tab;
+        btn.className = `import-tab-btn px-3 py-2 text-xs sm:text-sm border-b-2 whitespace-nowrap ${
+          active ? "font-semibold border-[#0f766e] text-[#0f766e]" : "font-medium border-transparent text-slate-500 hover:text-slate-800"
+        }`;
+      });
+      els.importPanelText.classList.toggle("hidden", tab !== "text");
+      els.importPanelJson.classList.toggle("hidden", tab !== "json");
+      els.importPanelLibrary.classList.toggle("hidden", tab !== "library");
+      els.importError.classList.add("hidden");
+      if (tab === "library") renderLibraryList();
+    }
+
+    function readLibrary() {
+      try { const list = JSON.parse(localStorage.getItem(LIBRARY_KEY) || "[]"); return Array.isArray(list) ? list : []; } catch (e) { return []; }
+    }
+    function writeLibrary(list) {
+      try { localStorage.setItem(LIBRARY_KEY, JSON.stringify(list)); } catch (e) { showToast("Không thể lưu kho đề."); }
+    }
+    function renderLibraryList() {
+      const list = readLibrary();
+      if (list.length === 0) {
+        els.libraryList.innerHTML = `<div class="p-4 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-500 text-center">Chưa có đề nào trong kho.</div>`;
+        return;
+      }
+      els.libraryList.innerHTML = list.map((item, idx) => `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-lg border border-slate-200 bg-slate-50/70">
+          <div class="min-w-0">
+            <div class="text-sm font-semibold text-slate-900 truncate">${esc(item.name)}</div>
+            <div class="text-xs text-slate-500">${item.exam.questions.length} câu • ${item.exam.durationMinutes || 45} phút • Lưu lúc ${esc(item.savedAt || "")}</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" data-lib-load="${idx}" class="px-2.5 py-1.5 rounded-md text-xs font-semibold brand-btn-primary">Mở đề</button>
+            <button type="button" data-lib-export="${idx}" class="px-2.5 py-1.5 rounded-md text-xs font-medium bg-white border border-slate-300 text-slate-700 hover:bg-slate-100">Xuất JSON</button>
+            <button type="button" data-lib-del="${idx}" class="px-2.5 py-1.5 rounded-md text-xs font-medium bg-white border border-rose-200 text-rose-600 hover:bg-rose-50">Xóa</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function downloadJsonFile(data, filename) {
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportStandaloneHtmlForCurrentExam() {
+      if (!state.isAdminSession) return;
+      const safeSlug = (exam.title || "de_thi_vatli").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 42) || "de_thi_vatli";
+      const newExamId = safeSlug + "_" + new Date().getFullYear();
+      const serialized = JSON.stringify(exam, null, 2).replace(/<\/script>/gi, "<\\/script>");
+      let outHtml = INITIAL_PRISTINE_HTML.replace(/<style id="MJX-[^"]*"[\s\S]*?<\/style>/g, "");
+      outHtml = outHtml.replace(
+        /\/\* EXAM_DATA_BEGIN \*\/[\s\S]*?\/\* EXAM_DATA_END \*\//,
+        "/* EXAM_DATA_BEGIN */\n    const DEFAULT_EXAM = Object.freeze(" + serialized + ");\n    /* EXAM_DATA_END */"
+      );
+      const activeWebhook = getDriveWebhookUrl();
+      if (activeWebhook) {
+        outHtml = outHtml.replace(/driveWebhookUrl:\s*"[^"]*"/, `driveWebhookUrl: ${JSON.stringify(activeWebhook)}`);
+      }
+      outHtml = outHtml.replace(/examId:\s*"[^"]*"/, `examId: ${JSON.stringify(newExamId)}`);
+
+      const blob = new Blob([outHtml], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = `${safeSlug}_doc_lap.html`;
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+      showToast(`📦 Đã xuất file HTML độc lập: ${safeSlug}_doc_lap.html`);
+    }
+
+    function openImportModal() {
+      if (!state.isAdminSession) return;
+      els.adminModal.classList.add("hidden");
+      els.importError.classList.add("hidden");
+      els.importTextarea.value = JSON.stringify(exam, null, 2);
+      setImportTab("text");
+      els.importModal.classList.remove("hidden");
+    }
+
+    function applyNewTeacherExam(newExamObj, toastMsg) {
+      ensureSectionsForExam(newExamObj);
+      exam = newExamObj;
+      state = createInitialState(exam);
+      state.isAdminSession = true;
+      els.importModal.classList.add("hidden");
+      els.importError.classList.add("hidden");
+      saveState();
+      startTimer();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast(toastMsg);
+    }
+
+    els.adminOpenImportBtn.addEventListener("click", openImportModal);
+    els.adminExportHtmlBtn.addEventListener("click", exportStandaloneHtmlForCurrentExam);
+    els.importExportHtmlBtn.addEventListener("click", exportStandaloneHtmlForCurrentExam);
+    els.closeImportBtn.addEventListener("click", () => els.importModal.classList.add("hidden"));
+    els.cancelImportBtn.addEventListener("click", () => els.importModal.classList.add("hidden"));
+    document.querySelectorAll(".import-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => setImportTab(btn.dataset.importTab));
+    });
+
+    els.textFileInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        els.textImportArea.value = String(reader.result || "");
+        els.importError.classList.add("hidden");
+        if (!els.textExamTitle.value.trim()) els.textExamTitle.value = file.name.replace(/\.(txt|md)$/i, "");
+      };
+      reader.readAsText(file, "utf-8");
+    });
+
+    els.fillSampleTextBtn.addEventListener("click", () => {
+      els.textImportArea.value = SAMPLE_IMPORT_TEXT;
+      els.textExamTitle.value = "Đề Vật lí nạp nhanh (Mẫu)";
+      els.previewTextParseBtn.click();
+    });
+
+    els.previewTextParseBtn.addEventListener("click", () => {
+      const parsed = parseQuickTextQuestions(els.textImportArea.value, "txt");
+      if (parsed.length === 0) {
+        els.textParsePreview.classList.add("hidden");
+        els.importError.textContent = "Chưa nhận diện được câu hỏi nào. Hãy bắt đầu mỗi câu bằng 'Câu 1:', 'Câu 2:'...";
+        els.importError.classList.remove("hidden");
+        return;
+      }
+      els.importError.classList.add("hidden");
+      const counts = parsed.reduce((acc, q) => { acc[q.type] = (acc[q.type] || 0) + 1; return acc; }, {});
+      const summary = Object.entries(counts).map(([k, v]) => `${getTypeBadgeLabel(k)}: ${v}`).join(" • ");
+      els.textParsePreview.innerHTML = `<div class="font-semibold text-emerald-700">✓ Nhận diện thành công ${parsed.length} câu hỏi</div><div>${esc(summary)}</div>`;
+      els.textParsePreview.classList.remove("hidden");
+    });
+
+    els.applyTextImportBtn.addEventListener("click", () => {
+      if (!state.isAdminSession) return;
+      const parsed = parseQuickTextQuestions(els.textImportArea.value, "txt");
+      if (parsed.length === 0) {
+        els.importError.textContent = "Không tìm thấy câu hỏi hợp lệ để nạp. Hãy bấm 'Dán mẫu định dạng' để xem cấu trúc.";
+        els.importError.classList.remove("hidden");
+        return;
+      }
+      if (els.textAppendMode.checked) {
+        exam.questions = exam.questions.concat(parsed);
+        ensureSectionsForExam(exam);
+        state.submitted = false;
+        els.importModal.classList.add("hidden");
+        saveState(); renderAll();
+        showToast(`Đã thêm ${parsed.length} câu vào đề hiện tại.`);
+      } else {
+        applyNewTeacherExam({
+          title: els.textExamTitle.value.trim() || "Đề Vật lí nạp mới",
+          durationMinutes: Math.max(1, Number(els.textExamDuration.value) || 45),
+          sections: [],
+          questions: parsed
+        }, `✅ Đã nạp đề mới gồm ${parsed.length} câu hỏi.`);
+      }
+    });
+
+    function loadJsonFileObj(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        els.importTextarea.value = String(reader.result || "");
+        els.importError.classList.add("hidden");
+        showToast(`Đã đọc tệp ${file.name}`);
+      };
+      reader.readAsText(file, "utf-8");
+    }
+    els.importFileInput.addEventListener("change", (e) => loadJsonFileObj(e.target.files && e.target.files[0]));
+    els.jsonDropZone.addEventListener("dragover", (e) => { e.preventDefault(); els.jsonDropZone.classList.add("border-[#0f766e]", "bg-teal-50"); });
+    els.jsonDropZone.addEventListener("dragleave", () => els.jsonDropZone.classList.remove("border-[#0f766e]", "bg-teal-50"));
+    els.jsonDropZone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      els.jsonDropZone.classList.remove("border-[#0f766e]", "bg-teal-50");
+      loadJsonFileObj(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]);
+    });
+
+    els.downloadTemplateBtn.addEventListener("click", () => { downloadJsonFile(DEFAULT_EXAM, `de_mau_${APP_CONFIG.examId}.json`); showToast("Đã tải tệp JSON mẫu."); });
+    els.exportCurrentJsonBtn.addEventListener("click", () => { downloadJsonFile(exam, `de_hien_tai_${APP_CONFIG.examId}.json`); showToast("Đã xuất đề hiện tại (.json)."); });
+    els.restoreDefaultBtn.addEventListener("click", () => {
+      applyNewTeacherExam(deepClone(DEFAULT_EXAM), "Đã khôi phục đề mặc định ban đầu.");
+    });
+
+    els.applyImportBtn.addEventListener("click", () => {
+      if (!state.isAdminSession) return;
+      try {
+        const parsed = JSON.parse(els.importTextarea.value);
+        const err = validateExamJson(parsed);
+        if (err) { els.importError.textContent = err; els.importError.classList.remove("hidden"); return; }
+        if (els.jsonAppendMode.checked) {
+          const existingIds = new Set(exam.questions.map((q) => q.id));
+          const added = parsed.questions.map((q, i) => {
+            const copy = deepClone(q);
+            if (existingIds.has(copy.id)) copy.id = `${copy.id}_add_${Date.now()}_${i}`;
+            return copy;
+          });
+          exam.questions = exam.questions.concat(added);
+          ensureSectionsForExam(exam);
+          state.submitted = false;
+          els.importModal.classList.add("hidden");
+          saveState(); renderAll();
+          showToast(`Đã gộp thêm ${added.length} câu hỏi.`);
+        } else {
+          if (!parsed.title) parsed.title = "Đề Vật lí tùy chỉnh";
+          if (!parsed.durationMinutes) parsed.durationMinutes = 45;
+          applyNewTeacherExam(parsed, `✅ Đã nạp thành công ${parsed.questions.length} câu hỏi.`);
+        }
+      } catch (ex) {
+        els.importError.textContent = "Cú pháp JSON không hợp lệ: " + ex.message;
+        els.importError.classList.remove("hidden");
+      }
+    });
+
+    els.saveToLibraryBtn.addEventListener("click", () => {
+      if (!state.isAdminSession) return;
+      const name = els.saveLibraryName.value.trim() || exam.title || `Đề lưu ${new Date().toLocaleDateString("vi-VN")}`;
+      const list = readLibrary();
+      list.unshift({ name, savedAt: new Date().toLocaleString("vi-VN"), exam: deepClone(exam) });
+      writeLibrary(list);
+      els.saveLibraryName.value = "";
+      renderLibraryList();
+      showToast(`Đã lưu "${name}" vào kho đề.`);
+    });
+
+    els.libraryList.addEventListener("click", (e) => {
+      if (!state.isAdminSession) return;
+      const list = readLibrary();
+      const loadBtn = e.target.closest("[data-lib-load]");
+      const exportBtn = e.target.closest("[data-lib-export]");
+      const delBtn = e.target.closest("[data-lib-del]");
+      if (loadBtn) {
+        const item = list[Number(loadBtn.dataset.libLoad)];
+        if (item) applyNewTeacherExam(deepClone(item.exam), `Đã mở đề "${item.name}".`);
+      } else if (exportBtn) {
+        const item = list[Number(exportBtn.dataset.libExport)];
+        if (item) { downloadJsonFile(item.exam, "de_vatli_da_luu.json"); showToast(`Đã xuất "${item.name}".`); }
+      } else if (delBtn) {
+        const idx = Number(delBtn.dataset.libDel);
+        if (!Number.isNaN(idx) && list[idx]) { list.splice(idx, 1); writeLibrary(list); renderLibraryList(); showToast("Đã xóa đề khỏi kho."); }
+      }
     });
 
     // UX Preferences, Calculator, Scratchpad
