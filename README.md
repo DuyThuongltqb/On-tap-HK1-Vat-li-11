@@ -1,23 +1,30 @@
-# Ôn tập Cuối học kỳ 1 (2026–2027) — Môn Vật lí 11
+# ÔN TẬP CUỐI HỌC KỲ 1 — VẬT LÍ 11
 
-Ứng dụng thi trắc nghiệm & tự luận chạy độc lập trên nền HTML (tương thích máy tính và điện thoại thông minh).
+Ứng dụng thi trực tuyến chạy độc lập trên nền HTML (tương thích hoàn toàn với **điện thoại thông minh** và **máy tính PC**).
 
-## Thông tin đề thi
-- **Môn học:** Vật lí 11 (Chương trình GDPT 2018)
-- **Thời gian làm bài:** 60 phút
-- **Cấu trúc (25 câu — 10 điểm):**
-  - **Phần I:** 16 câu trắc nghiệm nhiều phương án lựa chọn (4,0 điểm)
-  - **Phần II:** 2 câu trắc nghiệm đúng/sai (2,0 điểm)
-  - **Phần III:** 4 câu trắc nghiệm trả lời ngắn (1,0 điểm)
-  - **Phần IV:** 3 câu tự luận có sẵn công cụ chèn ký hiệu Vật lí và ô chấm điểm cho giáo viên (3,0 điểm)
-- **Đồ thị & hình vẽ:** 6 đồ thị/hình vẽ SVG sắc nét (Câu 5, 7, 15, 17, 20, 25) nhúng trực tiếp trong file HTML.
+## Tính năng chính
+- **Đăng nhập bằng Số điện thoại Việt Nam (10 số)** kèm Họ tên & Lớp.
+- **Mỗi số điện thoại chỉ được làm bài đúng 1 lần duy nhất** (khóa cục bộ trên thiết bị + kiểm tra chéo trên Google Drive/Sheets của giáo viên).
+- **Thí sinh không có quyền chỉnh sửa:** toàn bộ cấu hình đề thi, thời gian, quy chế chống chuyển tab, mã PIN và link thu bài được khóa cứng trong mã nguồn; đáp án bị khóa vĩnh viễn sau khi nộp bài.
+- **Tự động lưu kết quả vào Google Drive của giáo viên:** lưu đồng thời bảng điểm tổng hợp (Google Sheets) và file bài làm chi tiết (`.html` gồm cả phần tự luận) vào thư mục `KetQua_Thi_VatLi_THPT` trên Google Drive.
+- **Tối ưu điện thoại & PC:** thanh điều hướng ngón cái, vuốt trái/phải chuyển câu, bảng câu hỏi dạng ngăn kéo trượt, chống tự động zoom iOS, không khóa nhầm khi bật bàn phím ảo điện thoại.
 
-## Chạy trực tuyến (GitHub Pages)
-Mở trực tiếp trên PC hoặc điện thoại tại:
+## Link làm bài trực tuyến (GitHub Pages)
 `https://duythuongltqb.github.io/On-tap-HK1-Vat-li-11/`
 
-## Chạy độc lập (Offline / File HTML đơn)
-Tải file `on_tap_hk1_vat_li_11.html` (hoặc `index.html`) và mở trực tiếp bằng trình duyệt Chrome, Safari, Edge... trên máy tính hoặc điện thoại.
+## File chạy độc lập
+Tải về file `on_tap_hk1_vat_li_11.html` (hoặc `index.html`) để mở trực tiếp trên trình duyệt điện thoại hoặc máy tính.
+
+## Hướng dẫn kết nối Google Drive của bạn (làm 1 lần duy nhất — dùng chung cho mọi đề)
+1. Mở [script.google.com](https://script.google.com/) → bấm **Dự án mới**.
+2. Dán toàn bộ nội dung file `google_apps_script_drive.gs` vào và bấm **Lưu**.
+3. Chọn **Triển khai (Deploy) → Triển khai mới → Ứng dụng web (Web app)**:
+   - Thực thi dưới tư cách: **Tôi (Me)**
+   - Người có quyền truy cập: **Bất kỳ ai (Anyone)**
+4. Cấp quyền Google Drive & Sheets rồi sao chép URL dạng `https://script.google.com/macros/s/.../exec`.
+5. Mở `index.html` (và `on_tap_hk1_vat_li_11.html`), dán URL vào dòng `driveWebhookUrl: ""` rồi lưu / cập nhật GitHub.
+
+*(Mã PIN Giáo viên mặc định: `1962` — truy cập qua nút `🔒 Giáo viên` ở chân trang.)*
 
 ---
 *Tác giả: Duy Thuong - THPT Le Thuy*
